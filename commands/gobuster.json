@@ -1,0 +1,110 @@
+{
+    "name": "gobuster",
+    "title": "Gobuster",
+    "version": "3.8.2",
+    "category": "Web Security",
+    "description": "An enumeration tool for authorized security assessments.",
+    "syntax": "gobuster <command> [command options]",
+    "documentation": "https://github.com/OJ/gobuster",
+    "flags": [
+        {
+            "flag": "--help",
+            "aliases": ["-h"],
+            "description": "Display help",
+            "category": "General",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--version",
+            "aliases": ["-v"],
+            "description": "Display version",
+            "category": "General",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        }
+    ],
+    "subcommands": [
+        {
+            "name": "dir",
+            "description": "Directory and file enumeration mode",
+            "syntax": "gobuster dir -u <url> -w <wordlist> [options]",
+            "flags": [
+                {
+                    "flag": "-u",
+                    "aliases": ["--url"],
+                    "description": "Target URL",
+                    "details": "Specifies the URL of the authorized test environment.",
+                    "category": "Target",
+                    "takes_value": true,
+                    "value_hint": "<url>",
+                    "default": null,
+                    "required": true,
+                    "priority": 5
+                },
+                {
+                    "flag": "-w",
+                    "aliases": ["--wordlist"],
+                    "description": "Wordlist file",
+                    "details": "Specifies the path to the wordlist.",
+                    "category": "Input",
+                    "takes_value": true,
+                    "value_hint": "<wordlist>",
+                    "default": null,
+                    "required": true,
+                    "priority": 5
+                },
+                {
+                    "flag": "-o",
+                    "aliases": ["--output"],
+                    "description": "Output file",
+                    "details": "Writes results to a specified file.",
+                    "category": "Output",
+                    "takes_value": true,
+                    "value_hint": "<filename>",
+                    "default": "stdout",
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "-q",
+                    "aliases": ["--quiet"],
+                    "description": "Quiet mode",
+                    "details": "Suppresses the banner and other nonessential output.",
+                    "category": "Output",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--no-color",
+                    "aliases": ["--nc"],
+                    "description": "Disable colored output",
+                    "details": "Displays output without terminal colors.",
+                    "category": "Output",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 2
+                }
+            ]
+        }
+    ],
+    "examples": [
+        {
+            "title": "Display available commands",
+            "command": "gobuster --help",
+            "description": "List supported commands."
+        },
+        {
+            "title": "Directory mode help",
+            "command": "gobuster dir --help",
+            "description": "Display directory mode options."
+        }
+    ]
+}

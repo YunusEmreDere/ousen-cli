@@ -1,0 +1,45 @@
+Screen {
+    background: #101614;
+    color: #D4D9CE;
+    layout: vertical;
+}
+
+#brand {
+    height: 4;
+    padding: 0 2;
+    background: #192B22;
+    color: #B39B65;
+    content-align: left middle;
+    text-style: bold;
+    border-bottom: solid #B39B65;
+}
+
+#command-input {
+    margin: 1 2;
+    background: #192B22;
+    color: #D4D9CE;
+    border: solid #455B39;
+}
+
+#command-input:focus {
+    border: solid #B39B65;
+}
+
+#guide {
+    height: 1fr;
+    margin: 0 2 1 2;
+    padding: 1 2;
+    background: #192B22;
+    border: round #455B39;
+    scrollbar-color: #B39B65;
+}
+
+#guide-content {
+    height: auto;
+    color: #D4D9CE;
+}
+
+Footer {
+    background: #192B22;
+    color: #B39B65;
+}

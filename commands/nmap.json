@@ -1,0 +1,103 @@
+{
+    "name": "nmap",
+    "title": "Network Mapper",
+    "version": "7.98",
+    "category": "Network Security",
+    "description": "A network discovery and security auditing tool.",
+    "syntax": "nmap [scan types] [options] <target>",
+    "documentation": "https://nmap.org/book/man.html",
+    "flags": [
+        {
+            "flag": "-sV",
+            "aliases": [],
+            "description": "Service version detection",
+            "details": "Identifies services and their versions on discovered open ports.",
+            "category": "Service Detection",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 5
+        },
+        {
+            "flag": "-p",
+            "aliases": [],
+            "description": "Specify ports",
+            "details": "Restricts the scan to specified ports or port ranges.",
+            "category": "Port Specification",
+            "takes_value": true,
+            "value_hint": "<ports>",
+            "default": null,
+            "required": false,
+            "priority": 5
+        },
+        {
+            "flag": "-sn",
+            "aliases": [],
+            "description": "Host discovery only",
+            "details": "Performs host discovery without a port scan.",
+            "category": "Host Discovery",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-v",
+            "aliases": [],
+            "description": "Increase verbosity",
+            "details": "Displays additional information during execution.",
+            "category": "Output",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-oN",
+            "aliases": [],
+            "description": "Save normal output",
+            "details": "Writes results to a human-readable text file.",
+            "category": "Output",
+            "takes_value": true,
+            "value_hint": "<filename>",
+            "default": null,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-6",
+            "aliases": [],
+            "description": "Enable IPv6",
+            "details": "Uses IPv6 addressing.",
+            "category": "Network",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 2
+        },
+        {
+            "flag": "-h",
+            "aliases": ["--help"],
+            "description": "Display help",
+            "details": "Displays the available command-line options.",
+            "category": "General",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Basic local scan",
+            "command": "nmap 127.0.0.1",
+            "description": "Scan the local machine."
+        },
+        {
+            "title": "Check a specific local port",
+            "command": "nmap -p 8080 127.0.0.1",
+            "description": "Check port 8080 on the local machine."
+        }
+    ]
+}
