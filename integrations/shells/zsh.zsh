@@ -2,7 +2,7 @@
 
 autoload -Uz add-zle-hook-widget
 
-typeset -g _OUSEN_ROOT="${${(%):-%N}:A:h:h}"
+typeset -g _OUSEN_ROOT="${${(%):-%N}:A:h:h:h}"
 typeset -g _OUSEN_LAST_BUFFER=""
 typeset -g _OUSEN_BRIDGE_PID=""
 typeset -g _OUSEN_ENABLED=0
@@ -44,19 +44,45 @@ ousen_enable() {
         return 0
     fi
 
-    local socket_path="$1"
+    local socket_path="${1:-}"
     local python_path="$_OUSEN_ROOT/.venv/bin/python"
-
-    if [[ ! -S "$socket_path" ]]; then
-        print "Error: Invalid OuSen socket path."
-        return 1
-    fi
 
     if [[ ! -x "$python_path" ]]; then
         print "Error: Python environment not found."
         return 1
     fi
 
+    # Automatically discover the session socket.
+    if [[ -z "$socket_path" ]]; then
+        socket_path=$(
+            cd "$_OUSEN_ROOT" || exit 1
+
+            "$python_path" - <<'PY'
+import os
+
+from ipc.session import get_socket_path
+from integrations.terminals import kitty
+
+session_id = os.environ.get("OUSEN_SESSION_ID")
+
+if not session_id and kitty.is_available():
+    session_id = kitty.get_session_id()
+
+print(get_socket_path(session_id))
+PY
+        ) || {
+            print "Error: Unable to discover OuSen session."
+            return 1
+        }
+    fi
+
+    # Verify that the session socket exists.
+    if [[ ! -S "$socket_path" ]]; then
+        print "Error: Invalid OuSen socket path."
+        return 1
+    fi
+
+    # Start the persistent Python bridge.
     coproc (
         cd "$_OUSEN_ROOT" || exit 1
 

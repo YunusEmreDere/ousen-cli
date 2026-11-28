@@ -68,7 +68,7 @@ class OuSenApp(App):
 
         self.ipc_thread = Thread(
             target=self.ipc_server.start,
-            daemon=True,
+            daemon=False,
             name="ousen-ipc-server"
         )
 
