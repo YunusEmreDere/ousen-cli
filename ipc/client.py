@@ -1,34 +1,45 @@
 import socket
-
 from pathlib import Path
 
-from core.parser import ParsedCommand
-from ipc.protocol import encode_message
+from ipc.protocol import (
+    encode_message,
+    encode_shutdown_message
+)
 
 
 class IPCClient:
-    """Sends command metadata to the OuSen IPC server."""
 
-    def __init__(self, socket_path: str | Path):
+    def __init__(self, socket_path):
         self.socket_path = Path(socket_path)
 
-    def send(self, parsed: ParsedCommand) -> bool:
-        """Send sanitized command metadata."""
-
-        message = encode_message(parsed)
+    def _send_bytes(self, payload: bytes) -> bool:
+        """Send an encoded message to the IPC server."""
 
         try:
             with socket.socket(
                 socket.AF_UNIX,
                 socket.SOCK_STREAM
-            ) as client:
+            ) as connection:
 
-                client.settimeout(0.5)
-
-                client.connect(str(self.socket_path))
-                client.sendall(message)
+                connection.settimeout(0.5)
+                connection.connect(str(self.socket_path))
+                connection.sendall(payload)
 
             return True
 
         except OSError:
             return False
+
+    def send(self, parsed) -> bool:
+        """Send command metadata."""
+
+        return self._send_bytes(
+            encode_message(parsed)
+        )
+
+    def shutdown(self) -> bool:
+        """Request a graceful application shutdown."""
+
+        return self._send_bytes(
+            encode_shutdown_message()
+        )

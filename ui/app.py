@@ -91,6 +91,14 @@ class OuSenApp(App):
         command = message.get("command", "")
         subcommand = message.get("subcommand")
 
+        if message.get("type") == "shutdown":
+            try:
+                self.call_from_thread(self.exit)
+            except RuntimeError:
+                pass
+
+            return
+
         if not isinstance(command, str):
             return
 

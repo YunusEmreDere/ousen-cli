@@ -107,3 +107,127 @@ ousen_disable() {
 
     print "OuSen CLI integration disabled."
 }
+
+ousen() {
+    emulate -L zsh
+
+    local action="${1:---help}"
+    local python_path="$_OUSEN_ROOT/.venv/bin/python"
+
+    if [[ ! -x "$python_path" ]]; then
+        print "Error: Python environment not found."
+        return 1
+    fi
+
+    case "$action" in
+
+        start)
+            (
+                cd "$_OUSEN_ROOT" &&
+                "$python_path" -m integrations.launcher
+            ) || return 1
+
+            ousen_enable
+            ;;
+
+        stop)
+            ousen_disable
+
+            (
+                cd "$_OUSEN_ROOT" &&
+                "$python_path" -m integrations.stop
+            )
+            ;;
+
+        toggle)
+            local socket_path
+
+            socket_path=$(
+                cd "$_OUSEN_ROOT" &&
+                "$python_path" -m integrations.resolve socket
+            ) || return 1
+
+            if (
+                cd "$_OUSEN_ROOT" &&
+                "$python_path" -c '
+        import sys
+        from pathlib import Path
+        from ipc.readiness import is_server_ready
+
+        sys.exit(
+            0 if is_server_ready(Path(sys.argv[1])) else 1
+        )
+        ' "$socket_path"
+            ); then
+
+                ousen stop
+
+            else
+
+                ousen_disable
+                ousen start
+
+            fi
+            ;;
+
+        status)
+            (
+                cd "$_OUSEN_ROOT" &&
+                "$python_path" -m integrations.status
+            ) || return 1
+
+            if [[ "$_OUSEN_ENABLED" == 1 ]] &&
+                kill -0 "$_OUSEN_BRIDGE_PID" 2>/dev/null; then
+
+                print "Shell Hook  : Enabled"
+                print "Bridge      : Running"
+
+            else
+
+                print "Shell Hook  : Inactive"
+                print "Bridge      : Stopped"
+
+            fi
+            ;;
+
+        list)
+            (
+                cd "$_OUSEN_ROOT" &&
+                "$python_path" -m integrations.list_commands
+            )
+            ;;
+
+        --version|-v)
+            (
+                cd "$_OUSEN_ROOT" &&
+                "$python_path" -c \
+                    'from version import __version__; print(f"OuSen CLI {__version__}")'
+            )
+            ;;
+
+        --help|-h|help)
+            print "OuSen CLI"
+            print "Learn commands as you type."
+            print ""
+            print "Usage: ousen <command>"
+            print ""
+            print "Commands:"
+            print "  start       Launch the guide and enable integration"
+            print "  stop        Stop the guide and disable integration"
+            print "  toggle      Toggle the guide panel"
+            print "  status      Display session and connection status"
+            print "  list        List supported command-line tools"
+            print ""
+            print "Options:"
+            print "  -h, --help      Show this help message"
+            print "  -v, --version   Show application version"
+            ;;
+
+        *)
+            print "Error: Unknown command '$action'."
+            print "Run 'ousen --help' for available commands."
+            return 1
+            ;;
+
+    esac
+}

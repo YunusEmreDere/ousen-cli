@@ -1,15 +1,13 @@
 import json
 from dataclasses import asdict
 
-from core.parser import ParsedCommand
-
 
 PROTOCOL_VERSION = 1
 MAX_MESSAGE_SIZE = 16384
 
 
-def encode_message(parsed: ParsedCommand) -> bytes:
-    """Encode sanitized command metadata."""
+def encode_message(parsed) -> bytes:
+    """Encode parsed command metadata for IPC transmission."""
 
     data = asdict(parsed)
 
@@ -22,18 +20,27 @@ def encode_message(parsed: ParsedCommand) -> bytes:
         "supported": data["supported"]
     }
 
-    return (
-        json.dumps(message) + "\n"
-    ).encode("utf-8")
+    return (json.dumps(message) + "\n").encode("utf-8")
 
 
-def decode_message(data: bytes) -> dict:
-    """Decode and validate an IPC message."""
+def encode_shutdown_message() -> bytes:
+    """Encode a graceful shutdown request."""
 
-    if len(data) > MAX_MESSAGE_SIZE:
-        raise ValueError("Message exceeds maximum size.")
+    message = {
+        "protocol_version": PROTOCOL_VERSION,
+        "type": "shutdown"
+    }
 
-    message = json.loads(data.decode("utf-8"))
+    return (json.dumps(message) + "\n").encode("utf-8")
+
+
+def decode_message(payload: bytes) -> dict:
+    """Decode and validate an incoming IPC message."""
+
+    if len(payload) > MAX_MESSAGE_SIZE:
+        raise ValueError("Message too large.")
+
+    message = json.loads(payload.decode("utf-8"))
 
     if not isinstance(message, dict):
         raise ValueError("Invalid message format.")
@@ -41,7 +48,10 @@ def decode_message(data: bytes) -> dict:
     if message.get("protocol_version") != PROTOCOL_VERSION:
         raise ValueError("Unsupported protocol version.")
 
-    if message.get("type") != "command_update":
-        raise ValueError("Unknown message type.")
+    if message.get("type") not in {
+        "command_update",
+        "shutdown"
+    }:
+        raise ValueError("Unsupported message type.")
 
     return message
