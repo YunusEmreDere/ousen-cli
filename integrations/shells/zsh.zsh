@@ -231,3 +231,26 @@ ousen() {
 
     esac
 }
+
+# Toggle the OuSen guide without executing the command buffer.
+_ousen_toggle_widget() {
+    emulate -L zsh
+
+    local saved_buffer="$BUFFER"
+    local saved_cursor="$CURSOR"
+
+    zle -I
+
+    ousen toggle
+
+    BUFFER="$saved_buffer"
+    CURSOR="$saved_cursor"
+
+    zle reset-prompt
+}
+
+# Register the custom ZLE widget.
+zle -N _ousen_toggle_widget
+
+# Bind the OuSen toggle shortcut.
+bindkey $'\e[99;6~' _ousen_toggle_widget
