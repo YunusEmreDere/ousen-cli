@@ -1,8 +1,7 @@
 import os
-import socket
 import stat
 import fcntl
-
+import socket
 from pathlib import Path
 from typing import Callable
 
@@ -11,6 +10,7 @@ from ipc.session import get_socket_path
 
 
 class IPCServer:
+
     def __init__(
         self,
         on_message: Callable,
@@ -20,43 +20,54 @@ class IPCServer:
         self.session_id = session_id
 
         self.socket_path: Path | None = None
-        self.server: socket.socket | None = None
+        self.lock_path: Path | None = None
 
-        self.lock_file = None
-        self.owns_socket = False
+        self.lock_fd: int | None = None
+        self.lock_acquired = False
+        self.socket_bound = False
+
+        self.server: socket.socket | None = None
         self.running = False
 
     def acquire_lock(self):
         """Prevent multiple servers from using the same session."""
 
-        lock_path = self.socket_path.with_suffix(".lock")
-
-        fd = os.open(
-            lock_path,
+        self.lock_fd = os.open(
+            self.lock_path,
             os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW,
             0o600
         )
 
-        self.lock_file = os.fdopen(fd, "r+")
+        info = os.fstat(self.lock_fd)
+
+        if not stat.S_ISREG(info.st_mode):
+            raise RuntimeError("Invalid session lock file.")
+
+        if info.st_uid != os.getuid():
+            raise RuntimeError("Invalid session lock owner.")
+
+        if info.st_mode & 0o077:
+            raise RuntimeError("Insecure session lock permissions.")
 
         try:
             fcntl.flock(
-                self.lock_file,
+                self.lock_fd,
                 fcntl.LOCK_EX | fcntl.LOCK_NB
             )
-        except BlockingIOError:
-            self.lock_file.close()
-            self.lock_file = None
 
+            self.lock_acquired = True
+
+        except BlockingIOError as error:
             raise RuntimeError(
                 "An IPC server is already running for this session."
-            )
+            ) from error
 
-    def prepare_socket(self):
-        """Remove a stale socket after acquiring the session lock."""
+    def remove_stale_socket(self):
+        """Remove an abandoned socket after acquiring the lock."""
 
         try:
             info = self.socket_path.lstat()
+
         except FileNotFoundError:
             return
 
@@ -69,13 +80,14 @@ class IPCServer:
         self.socket_path.unlink()
 
     def start(self):
-        """Start the Unix domain socket server."""
+        """Start the session-specific IPC server."""
+
+        self.socket_path = get_socket_path(self.session_id)
+        self.lock_path = self.socket_path.with_suffix(".lock")
 
         try:
-            self.socket_path = get_socket_path(self.session_id)
-
             self.acquire_lock()
-            self.prepare_socket()
+            self.remove_stale_socket()
 
             self.server = socket.socket(
                 socket.AF_UNIX,
@@ -83,7 +95,7 @@ class IPCServer:
             )
 
             self.server.bind(str(self.socket_path))
-            self.owns_socket = True
+            self.socket_bound = True
 
             os.chmod(self.socket_path, 0o600)
 
@@ -93,6 +105,7 @@ class IPCServer:
             self.running = True
 
             while self.running:
+
                 try:
                     connection, _ = self.server.accept()
 
@@ -100,6 +113,7 @@ class IPCServer:
                     continue
 
                 with connection:
+
                     connection.settimeout(1.0)
 
                     try:
@@ -117,6 +131,7 @@ class IPCServer:
         buffer = bytearray()
 
         while True:
+
             chunk = connection.recv(4096)
 
             if not chunk:
@@ -135,18 +150,31 @@ class IPCServer:
             self.on_message(message)
 
     def stop(self):
-        """Release server resources."""
+        """Release server resources and the session lock."""
 
         self.running = False
 
-        if self.server is not None:
-            self.server.close()
-            self.server = None
+        try:
+            if self.server is not None:
+                self.server.close()
+                self.server = None
 
-        if self.owns_socket and self.socket_path is not None:
-            self.socket_path.unlink(missing_ok=True)
-            self.owns_socket = False
+            if self.socket_bound:
+                self.socket_path.unlink(missing_ok=True)
+                self.socket_bound = False
 
-        if self.lock_file is not None:
-            self.lock_file.close()
-            self.lock_file = None
+        finally:
+            if self.lock_fd is not None:
+
+                try:
+                    if self.lock_acquired:
+                        fcntl.flock(
+                            self.lock_fd,
+                            fcntl.LOCK_UN
+                        )
+
+                finally:
+                    os.close(self.lock_fd)
+
+                    self.lock_fd = None
+                    self.lock_acquired = False

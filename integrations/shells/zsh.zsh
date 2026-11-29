@@ -47,6 +47,7 @@ ousen_enable() {
     local socket_path="${1:-}"
     local python_path="$_OUSEN_ROOT/.venv/bin/python"
 
+    # Verify the Python environment.
     if [[ ! -x "$python_path" ]]; then
         print "Error: Python environment not found."
         return 1
@@ -55,21 +56,8 @@ ousen_enable() {
     # Automatically discover the session socket.
     if [[ -z "$socket_path" ]]; then
         socket_path=$(
-            cd "$_OUSEN_ROOT" || exit 1
-
-            "$python_path" - <<'PY'
-import os
-
-from ipc.session import get_socket_path
-from integrations.terminals import kitty
-
-session_id = os.environ.get("OUSEN_SESSION_ID")
-
-if not session_id and kitty.is_available():
-    session_id = kitty.get_session_id()
-
-print(get_socket_path(session_id))
-PY
+            cd "$_OUSEN_ROOT" &&
+            "$python_path" -m integrations.resolve socket
         ) || {
             print "Error: Unable to discover OuSen session."
             return 1
