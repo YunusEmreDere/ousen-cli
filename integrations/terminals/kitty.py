@@ -3,6 +3,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+DEFAULT_PANEL_WIDTH = 45
+
 
 def is_available() -> bool:
     """Check whether the current terminal is Kitty."""
@@ -46,12 +48,14 @@ def launch_panel(
         "--password=ousen-launch-test",
         "launch",
         "--location=vsplit",
+        f"--bias={DEFAULT_PANEL_WIDTH}",
         "--keep-focus",
         f"--cwd={project_root}",
         "--title=OuSen CLI",
         f"--env=OUSEN_SESSION_ID={session_id}",
         str(python_path),
-        str(project_root / "main.py")
+        str(project_root / "main.py"),
+        "--live"
     ]
 
     result = subprocess.run(

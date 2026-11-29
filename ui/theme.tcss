@@ -1,45 +1,72 @@
+/* Application */
+
 Screen {
     background: #101614;
     color: #D4D9CE;
     layout: vertical;
 }
 
+
+/* Brand header */
+
 #brand {
-    height: 4;
-    padding: 0 2;
+    height: 5;
+    padding: 1 2;
     background: #192B22;
     color: #B39B65;
-    content-align: left middle;
     text-style: bold;
-    border-bottom: solid #B39B65;
+    border-bottom: solid #455B39;
 }
 
+
+/* Standalone command input */
+
 #command-input {
-    margin: 1 2;
+    height: 3;
+    margin: 1 2 0 2;
+    padding: 0 1;
     background: #192B22;
     color: #D4D9CE;
-    border: solid #455B39;
+    border: round #455B39;
 }
 
 #command-input:focus {
-    border: solid #B39B65;
+    border: round #B39B65;
 }
+
+
+/* Guide container */
 
 #guide {
     height: 1fr;
-    margin: 0 2 1 2;
+    margin: 1 1 1 1;
     padding: 1 2;
-    background: #192B22;
-    border: round #455B39;
-    scrollbar-color: #B39B65;
+    background: #101614;
+
+    scrollbar-size-vertical: 1;
+    scrollbar-color: #293B30;
+    scrollbar-color-hover: #455B39;
+    scrollbar-color-active: #B39B65;
+    scrollbar-background: #101614;
+    scrollbar-background-hover: #101614;
+    scrollbar-background-active: #101614;
 }
+
+
+/* Guide content */
 
 #guide-content {
     height: auto;
+    width: 100%;
     color: #D4D9CE;
 }
 
+
+/* Footer */
+
 Footer {
+    height: 1;
+    padding: 0 1;
     background: #192B22;
     color: #B39B65;
 }

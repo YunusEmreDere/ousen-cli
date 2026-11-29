@@ -19,6 +19,7 @@ class OuSenApp(App):
     CSS_PATH = "theme.tcss"
 
     TITLE = "OuSen CLI"
+    ENABLE_COMMAND_PALETTE = False
 
     BINDINGS = [
         ("ctrl+q", "quit", "Quit"),
@@ -29,9 +30,13 @@ class OuSenApp(App):
     BLUE = "#789B9B"
     RED = "#B85C50"
     TEXT = "#D4D9CE"
+    MUTED = "#829087"
+    BORDER = "#455B39"
 
-    def __init__(self):
+    def __init__(self, live_mode: bool = False):
         super().__init__()
+
+        self.live_mode = live_mode
 
         self.loader = CommandLoader()
         self.loader.load_all()
@@ -42,37 +47,66 @@ class OuSenApp(App):
         self.ipc_server = IPCServer(self.on_ipc_message)
         self.ipc_thread = None
 
+        self.current_parsed = ParsedCommand()
+
     def compose(self) -> ComposeResult:
         """Build the application interface."""
 
+        mode = "LIVE" if self.live_mode else "STANDALONE"
+
+        brand = Text()
+
+        brand.append(
+            "OUSEN CLI",
+            style=f"bold {self.GOLD}"
+        )
+
+        brand.append(
+            f"  [{mode}]",
+            style=f"bold {self.BLUE}"
+        )
+
+        brand.append(
+            "\nLearn commands as you type.",
+            style="#829087"
+        )
+
         yield Static(
-            "OUSEN CLI\nLearn commands as you type.",
+            brand,
             id="brand"
         )
 
-        yield Input(
-            placeholder="Type a command...",
-            id="command-input"
-        )
+        if not self.live_mode:
+            yield Input(
+                placeholder="Type a command...",
+                id="command-input"
+            )
 
         with VerticalScroll(id="guide"):
-            yield Static(id="guide-content")
+            yield Static(
+                "",
+                id="guide-content"
+            )
 
         yield Footer()
 
-    def on_mount(self) -> None:
-        """Initialize the interface and start IPC."""
+    def on_mount(self):
 
         self.update_guide("")
-        self.query_one("#command-input", Input).focus()
 
-        self.ipc_thread = Thread(
-            target=self.ipc_server.start,
-            daemon=False,
-            name="ousen-ipc-server"
-        )
+        if self.live_mode:
 
-        self.ipc_thread.start()
+            self.ipc_thread = Thread(
+                target=self.ipc_server.start,
+                name="ousen-ipc-server",
+                daemon=False
+            )
+
+            self.ipc_thread.start()
+
+        else:
+
+            self.query_one("#command-input", Input).focus()
 
     def on_input_changed(self, event: Input.Changed) -> None:
         """Update the guide when local input changes."""
@@ -157,177 +191,123 @@ class OuSenApp(App):
             # The application may already be shutting down.
             return
 
-    def on_unmount(self) -> None:
+    def on_unmount(self):
         """Request IPC shutdown when the application closes."""
 
-        self.ipc_server.running = False
+        if self.live_mode:
+            self.ipc_server.running = False
+
 
     def render_guide(self, parsed: ParsedCommand) -> None:
-        """Render command information and validation results."""
+        """Refresh the guide when the terminal size changes."""
 
-        validation = self.validator.validate(parsed)
+        if self.is_mounted:
+            self.render_guide(self.current_parsed)
 
-        content = Text()
+    def render_section(self, content: Text, title: str) -> None:
+        """Render a section heading with a responsive separator."""
 
-        # Welcome screen
-        if not parsed.command:
-            content.append(
-                "WELCOME TO OUSEN CLI\n\n",
-                style=f"bold {self.GOLD}"
-            )
+        widget = self.query_one("#guide-content", Static)
 
-            content.append(
-                "Type a command to explore its syntax, "
-                "flags and usage.\n\n"
-            )
+        width = max(1, widget.size.width)
 
-            content.append(
-                "SUPPORTED COMMANDS\n\n",
-                style=f"bold {self.GOLD}"
-            )
-
-            for name in self.loader.list_commands():
-                command = self.loader.get_command(name)
-
-                content.append(
-                    f"  {name:<14}",
-                    style=f"bold {self.GREEN}"
-                )
-
-                content.append(
-                    f"{command['description']}\n"
-                )
-
-            self.query_one(
-                "#guide-content", Static
-            ).update(content)
-
-            return
-
-        # Unsupported command
-        if not parsed.supported:
-            content.append(
-                "COMMAND NOT SUPPORTED\n\n",
-                style=f"bold {self.GOLD}"
-            )
-
-            content.append(
-                f"'{parsed.command}' is not in the database yet.",
-                style=self.BLUE
-            )
-
-            self.query_one(
-                "#guide-content", Static
-            ).update(content)
-
-            return
-
-        command = self.loader.get_command(parsed.command)
-
-        subcommand = None
-
-        if parsed.subcommand:
-            subcommand = self.loader.get_subcommand(
-                parsed.command,
-                parsed.subcommand
-            )
-
-        # Command information
         content.append(
-            command["title"].upper(),
+            f"{title}\n",
             style=f"bold {self.GOLD}"
         )
 
         content.append(
-            f"  v{command['version']}\n",
-            style=self.BLUE
+            "─" * width + "\n\n",
+            style=self.BORDER
         )
+
+    def render_welcome(self, content: Text) -> None:
+        """Render the welcome screen."""
+
+        self.render_section(
+            content,
+            "WELCOME TO OUSEN CLI"
+        )
+
+        if self.live_mode:
+            description = (
+                "Type a command in your terminal to explore "
+                "its syntax, flags and usage."
+            )
+        else:
+            description = (
+                "Type a command above to explore "
+                "its syntax, flags and usage."
+            )
 
         content.append(
-            f"{command['category']}\n\n",
-            style=self.BLUE
+            f"{description}\n\n",
+            style=self.TEXT
         )
 
-        content.append(
-            f"{command['description']}\n\n"
+        self.render_section(
+            content,
+            "SUPPORTED COMMANDS"
         )
 
-        # Syntax
-        content.append(
-            "SYNTAX\n",
-            style=f"bold {self.GOLD}"
-        )
+        for name in sorted(self.loader.list_commands()):
 
-        syntax = (
-            subcommand["syntax"]
-            if subcommand
-            else command["syntax"]
-        )
+            command = self.loader.get_command(name)
 
-        content.append(
-            f"  {syntax}\n\n",
-            style=self.GREEN
-        )
-
-        # Available subcommands
-        if command.get("subcommands") and not subcommand:
             content.append(
-                "AVAILABLE SUBCOMMANDS\n\n",
-                style=f"bold {self.GOLD}"
+                f"{name}\n",
+                style=f"bold {self.GREEN}"
             )
 
-            for item in command["subcommands"]:
-                content.append(
-                    f"  {item['name']:<14}",
-                    style=self.GREEN
-                )
-
-                content.append(
-                    f"{item['description']}\n"
-                )
-
-            content.append("\n")
-
-        # Flag definitions
-        definitions = list(command.get("flags", []))
-
-        if subcommand:
-            definitions.extend(
-                subcommand.get("flags", [])
+            content.append(
+                f"  {command['description']}\n\n",
+                style=self.TEXT
             )
 
-        definitions.sort(
+    def render_flags(
+        self,
+        content: Text,
+        definitions: list,
+        selected_flags: list
+    ) -> None:
+        """Render available flags and highlight selected ones."""
+
+        self.render_section(
+            content,
+            "COMMON FLAGS"
+        )
+
+        definitions = sorted(
+            definitions,
             key=lambda item: item.get("priority", 0),
             reverse=True
         )
 
-        # Common flags
-        content.append(
-            "COMMON FLAGS\n\n",
-            style=f"bold {self.GOLD}"
-        )
-
         for definition in definitions:
+
             flag = definition["flag"]
-            selected = flag in parsed.flags
+            selected = flag in selected_flags
 
             marker = "✓" if selected else " "
 
             style = (
                 f"bold {self.GREEN}"
                 if selected
-                else self.TEXT
+                else f"bold {self.TEXT}"
             )
 
             content.append(
-                f"  {marker} {flag:<16}",
+                f"{marker} {flag}",
                 style=style
             )
 
-            content.append(
-                definition["description"],
-                style=style
-            )
+            value_hint = definition.get("value_hint")
+
+            if definition.get("takes_value") and value_hint:
+                content.append(
+                    f" {value_hint}",
+                    style=self.BLUE
+                )
 
             if definition.get("required"):
                 content.append(
@@ -337,55 +317,242 @@ class OuSenApp(App):
 
             content.append("\n")
 
+            content.append(
+                f"  {definition['description']}\n",
+                style=self.TEXT
+            )
+
             aliases = definition.get("aliases", [])
 
             if aliases:
                 content.append(
-                    f"      Aliases: {', '.join(aliases)}\n",
+                    f"  Aliases: {', '.join(aliases)}\n",
                     style=self.BLUE
                 )
 
-        # Validation
-        content.append(
-            "\nVALIDATION\n\n",
-            style=f"bold {self.GOLD}"
+            content.append("\n")
+
+    def render_validation(
+        self,
+        content: Text,
+        validation
+    ) -> None:
+        """Render validation messages and warnings."""
+
+        self.render_section(
+            content,
+            "VALIDATION"
         )
 
         for message in validation.messages:
+
             content.append(
-                f"  • {message}\n",
+                f"• {message}\n",
                 style=self.BLUE
             )
 
         for flag in validation.missing_required:
+
             content.append(
-                f"  ! Missing required flag: {flag}\n",
+                f"! Missing required flag: {flag}\n",
                 style=self.RED
             )
 
         for warning in validation.warnings:
+
             content.append(
-                f"  ! {warning}\n",
+                f"! {warning}\n",
                 style=self.GOLD
             )
 
-        # Examples
         content.append(
-            "\nEXAMPLES\n\n",
-            style=f"bold {self.GOLD}"
+            "\nChecks are limited to known flag metadata.\n\n",
+            style=self.MUTED
         )
 
-        for example in command.get("examples", []):
+    def render_examples(
+        self,
+        content: Text,
+        examples: list
+    ) -> None:
+        """Render example commands and descriptions."""
+
+        if not examples:
+            return
+
+        self.render_section(
+            content,
+            "EXAMPLES"
+        )
+
+        for example in examples:
+
             content.append(
-                f"  {example['title']}\n"
+                f"{example['title']}\n",
+                style=f"bold {self.TEXT}"
             )
 
             content.append(
-                f"  $ {example['command']}\n\n",
+                f"$ {example['command']}\n",
                 style=self.GREEN
             )
 
+            description = example.get("description")
+
+            if description:
+                content.append(
+                    f"  {description}\n",
+                    style=self.MUTED
+                )
+
+            content.append("\n")
+
+    def render_guide(self, parsed: ParsedCommand) -> None:
+        """Render command information and validation results."""
+
+        self.current_parsed = parsed
+
+        content = Text()
+
+        widget = self.query_one(
+            "#guide-content",
+            Static
+        )
+
+        # Welcome screen
+
+        if not parsed.command:
+
+            self.render_welcome(content)
+
+            widget.update(content)
+
+            return
+
+        # Unsupported command
+
+        if not parsed.supported:
+
+            self.render_section(
+                content,
+                "COMMAND NOT SUPPORTED"
+            )
+
+            content.append(
+                f"'{parsed.command}' is not in the database yet.\n",
+                style=self.BLUE
+            )
+
+            widget.update(content)
+
+            return
+
+        # Command information
+
+        command = self.loader.get_command(parsed.command)
+
+        subcommand = None
+
+        if parsed.subcommand:
+
+            subcommand = self.loader.get_subcommand(
+                parsed.command,
+                parsed.subcommand
+            )
+
+        content.append(
+            command["title"].upper(),
+            style=f"bold {self.GOLD}"
+        )
+
+        content.append(
+            f" · v{command['version']}\n",
+            style=self.MUTED
+        )
+
+        content.append(
+            f"{command['category']}\n\n",
+            style=self.BLUE
+        )
+
+        content.append(
+            f"{command['description']}\n\n",
+            style=self.TEXT
+        )
+
+        # Syntax
+
+        self.render_section(
+            content,
+            "SYNTAX"
+        )
+
+        syntax = (
+            subcommand["syntax"]
+            if subcommand
+            else command["syntax"]
+        )
+
+        content.append(
+            f"{syntax}\n\n",
+            style=self.GREEN
+        )
+
+        # Available subcommands
+
+        if command.get("subcommands") and not subcommand:
+
+            self.render_section(
+                content,
+                "AVAILABLE SUBCOMMANDS"
+            )
+
+            for item in command["subcommands"]:
+
+                content.append(
+                    f"{item['name']}\n",
+                    style=f"bold {self.GREEN}"
+                )
+
+                content.append(
+                    f"  {item['description']}\n\n",
+                    style=self.TEXT
+                )
+
+        # Flag definitions
+
+        definitions = list(
+            command.get("flags", [])
+        )
+
+        if subcommand:
+
+            definitions.extend(
+                subcommand.get("flags", [])
+            )
+
+        self.render_flags(
+            content,
+            definitions,
+            parsed.flags
+        )
+
+        # Validation
+
+        validation = self.validator.validate(parsed)
+
+        self.render_validation(
+            content,
+            validation
+        )
+
+        # Examples
+
+        self.render_examples(
+            content,
+            command.get("examples", [])
+        )
+
         # Update the guide
-        self.query_one(
-            "#guide-content", Static
-        ).update(content)
+
+        widget.update(content)
