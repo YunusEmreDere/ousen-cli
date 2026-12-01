@@ -18,6 +18,14 @@ Screen {
     border-bottom: solid #455B39;
 }
 
+#validation-bar {
+    height: 4;
+    padding: 0 2;
+    background: #192B22;
+    color: #D4D9CE;
+    border-bottom: solid #455B39;
+}
+
 
 /* Standalone command input */
 

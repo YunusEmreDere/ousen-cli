@@ -1,4 +1,5 @@
 {
+    "schema_version": 1,
     "name": "nmap",
     "title": "Network Mapper",
     "version": "7.98",
@@ -6,6 +7,17 @@
     "description": "A network discovery and security auditing tool.",
     "syntax": "nmap [scan types] [options] <target>",
     "documentation": "https://nmap.org/book/man.html",
+    "arguments": [
+        {
+            "name": "target",
+            "description": "Scan target",
+            "details": "Specifies one or more hosts, IP addresses, or network ranges.",
+            "position": 1,
+            "required": true,
+            "multiple": true,
+            "value_hint": "<target>"
+        }
+    ],
     "flags": [
         {
             "flag": "-sV",

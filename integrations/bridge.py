@@ -2,7 +2,9 @@ import sys
 
 from core.loader import CommandLoader
 from core.parser import CommandParser
+
 from ipc.client import IPCClient
+from ipc.protocol import encode_message
 
 
 def main():
@@ -25,12 +27,7 @@ def main():
 
             parsed = parser.parse(command_text)
 
-            state = (
-                parsed.command if parsed.supported else "",
-                parsed.subcommand,
-                tuple(parsed.flags),
-                parsed.supported
-            )
+            state = encode_message(parsed)
 
             # Avoid sending unchanged metadata.
             if state == last_state:

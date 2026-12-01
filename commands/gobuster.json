@@ -1,4 +1,5 @@
 {
+    "schema_version": 1,
     "name": "gobuster",
     "title": "Gobuster",
     "version": "3.8.2",
@@ -6,6 +7,7 @@
     "description": "An enumeration tool for authorized security assessments.",
     "syntax": "gobuster <command> [command options]",
     "documentation": "https://github.com/OJ/gobuster",
+    "arguments": [],
     "flags": [
         {
             "flag": "--help",

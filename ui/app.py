@@ -8,7 +8,11 @@ from textual.widgets import Input, Static, Footer
 
 from core.loader import CommandLoader
 from core.parser import CommandParser, ParsedCommand
-from core.validator import CommandValidator
+from core.validator import (
+    CommandValidator,
+    ValidationResult,
+    ValidationStatus
+)
 
 from ipc.server import IPCServer
 
@@ -76,6 +80,11 @@ class OuSenApp(App):
             id="brand"
         )
 
+        yield Static(
+            "",
+            id="validation-bar"
+        )
+
         if not self.live_mode:
             yield Input(
                 placeholder="Type a command...",
@@ -120,10 +129,7 @@ class OuSenApp(App):
         self.render_guide(parsed)
 
     def on_ipc_message(self, message: dict) -> None:
-        """Handle incoming command metadata."""
-
-        command = message.get("command", "")
-        subcommand = message.get("subcommand")
+        """Handle incoming sanitized command metadata."""
 
         if message.get("type") == "shutdown":
             try:
@@ -133,25 +139,33 @@ class OuSenApp(App):
 
             return
 
-        if not isinstance(command, str):
+        if message.get("type") != "command_update":
             return
 
-        if subcommand is not None and not isinstance(subcommand, str):
-            return
+        command = message.get("command", "")
+        subcommand = message.get("subcommand")
 
-        definition = self.loader.get_command(command)
-
-        if definition is None:
-            parsed = ParsedCommand()
+        if not message.get("supported"):
+            parsed = ParsedCommand(
+                command=(
+                    "unsupported"
+                    if message.get("has_command")
+                    else ""
+                )
+            )
 
         else:
-            flags = message.get("flags", [])
+            definition = self.loader.get_command(command)
 
-            if not isinstance(flags, list):
+            if definition is None:
                 return
 
             definitions = list(
                 definition.get("flags", [])
+            )
+
+            argument_definitions = list(
+                definition.get("arguments", [])
             )
 
             if subcommand:
@@ -167,19 +181,53 @@ class OuSenApp(App):
                     sub_definition.get("flags", [])
                 )
 
+                argument_definitions = list(
+                    sub_definition.get("arguments", [])
+                )
+
             allowed_flags = {
-                item["flag"] for item in definitions
+                item["flag"]
+                for item in definitions
             }
+
+            allowed_arguments = {
+                item["name"]
+                for item in argument_definitions
+            }
+
+            value_flags = {
+                item["flag"]
+                for item in definitions
+                if item.get("takes_value", False)
+            }
+
+            selected_flags = list(dict.fromkeys(
+                flag
+                for flag in message["flags"]
+                if flag in allowed_flags
+            ))
+
+            selected_arguments = list(dict.fromkeys(
+                argument
+                for argument in message["arguments"]
+                if argument in allowed_arguments
+            ))
+
+            missing_flag_values = list(dict.fromkeys(
+                flag
+                for flag in message["missing_flag_values"]
+                if flag in value_flags
+                and flag in selected_flags
+            ))
 
             parsed = ParsedCommand(
                 command=command,
                 subcommand=subcommand,
-                flags=[
-                    flag for flag in flags
-                    if isinstance(flag, str)
-                    and flag in allowed_flags
-                ],
-                supported=True
+                flags=selected_flags,
+                supported=True,
+                arguments=selected_arguments,
+                missing_flag_values=missing_flag_values,
+                has_unknown_flags=message["has_unknown_flags"]
             )
 
         try:
@@ -187,6 +235,7 @@ class OuSenApp(App):
                 self.render_guide,
                 parsed
             )
+
         except RuntimeError:
             # The application may already be shutting down.
             return
@@ -198,7 +247,7 @@ class OuSenApp(App):
             self.ipc_server.running = False
 
 
-    def render_guide(self, parsed: ParsedCommand) -> None:
+    def on_resize(self, parsed: ParsedCommand) -> None:
         """Refresh the guide when the terminal size changes."""
 
         if self.is_mounted:
@@ -264,13 +313,85 @@ class OuSenApp(App):
                 style=self.TEXT
             )
 
-    def render_flags(
-        self,
-        content: Text,
-        definitions: list,
-        selected_flags: list
+    def render_arguments(
+    self,
+    content: Text,
+    definitions: list,
+    selected_arguments: list
     ) -> None:
-        """Render available flags and highlight selected ones."""
+        """Render positional arguments and their presence."""
+
+        if not definitions:
+            return
+
+        self.render_section(
+            content,
+            "ARGUMENTS"
+        )
+
+        definitions = sorted(
+            definitions,
+            key=lambda item: item["position"]
+        )
+
+        for definition in definitions:
+
+            name = definition["name"]
+            selected = name in selected_arguments
+            required = definition.get("required", False)
+
+            value_hint = definition.get(
+                "value_hint",
+                f"<{name}>"
+            )
+
+            if selected:
+                marker = "✓"
+                color = self.GREEN
+
+            elif required:
+                marker = "○"
+                color = self.GOLD
+
+            else:
+                marker = " "
+                color = self.MUTED
+
+            content.append(
+                f"{marker} {value_hint}",
+                style=f"bold {color}"
+            )
+
+            if required:
+                content.append(
+                    " [required]",
+                    style=color
+                )
+
+            if definition.get("multiple", False):
+                content.append(
+                    " [multiple]",
+                    style=self.MUTED
+                )
+
+            content.append("\n")
+
+            content.append(
+                f"  {definition['description']}\n\n",
+                style=self.TEXT
+            )
+
+    def render_flags(
+    self,
+    content: Text,
+    definitions: list,
+    selected_flags: list,
+    missing_flag_values: list
+    ) -> None:
+        """Render flags and highlight their current state."""
+
+        if not definitions:
+            return
 
         self.render_section(
             content,
@@ -286,33 +407,49 @@ class OuSenApp(App):
         for definition in definitions:
 
             flag = definition["flag"]
+
             selected = flag in selected_flags
+            missing_value = flag in missing_flag_values
+            required = definition.get("required", False)
 
-            marker = "✓" if selected else " "
+            if missing_value:
+                marker = "!"
+                color = self.GOLD
 
-            style = (
-                f"bold {self.GREEN}"
-                if selected
-                else f"bold {self.TEXT}"
-            )
+            elif selected:
+                marker = "✓"
+                color = self.GREEN
+
+            elif required:
+                marker = "○"
+                color = self.GOLD
+
+            else:
+                marker = " "
+                color = self.TEXT
 
             content.append(
                 f"{marker} {flag}",
-                style=style
+                style=f"bold {color}"
             )
 
             value_hint = definition.get("value_hint")
 
             if definition.get("takes_value") and value_hint:
-                content.append(
-                    f" {value_hint}",
-                    style=self.BLUE
+
+                value_color = (
+                    color if selected else self.BLUE
                 )
 
-            if definition.get("required"):
+                content.append(
+                    f" {value_hint}",
+                    style=value_color
+                )
+
+            if required:
                 content.append(
                     " [required]",
-                    style=self.GOLD
+                    style=color
                 )
 
             content.append("\n")
@@ -332,12 +469,139 @@ class OuSenApp(App):
 
             content.append("\n")
 
-    def render_validation(
-        self,
-        content: Text,
-        validation
+    def get_validation_issues(
+    self,
+    validation: ValidationResult
+    ) -> list[str]:
+        """Collect concise validation issues for the status bar."""
+
+        issues = []
+
+        for argument in validation.missing_arguments:
+            issues.append(
+                f"Missing argument: <{argument}>"
+            )
+
+        for flag in validation.missing_required:
+            issues.append(
+                f"Missing flag: {flag}"
+            )
+
+        for flag in validation.missing_flag_values:
+            issues.append(
+                f"Missing value: {flag}"
+            )
+
+        issues.extend(validation.warnings)
+
+        return issues
+
+    def render_validation_bar(
+    self,
+    validation: ValidationResult
     ) -> None:
-        """Render validation messages and warnings."""
+        """Render the persistent command validation summary."""
+
+        widget = self.query_one(
+            "#validation-bar",
+            Static
+        )
+
+        status = validation.status
+
+        status_colors = {
+            ValidationStatus.READY: self.MUTED,
+            ValidationStatus.RECOGNIZED: self.GREEN,
+            ValidationStatus.INCOMPLETE: self.GOLD,
+            ValidationStatus.WARNING: self.GOLD,
+            ValidationStatus.CONFLICT: self.RED,
+            ValidationStatus.UNSUPPORTED: self.MUTED
+        }
+
+        color = status_colors.get(
+            status,
+            self.MUTED
+        )
+
+        content = Text(
+            no_wrap=True,
+            overflow="ellipsis"
+        )
+
+        content.append(
+            f"● {status.value}",
+            style=f"bold {color}"
+        )
+
+        if status == ValidationStatus.READY:
+
+            content.append(
+                "\nWaiting for command input.",
+                style=self.MUTED
+            )
+
+        elif status == ValidationStatus.UNSUPPORTED:
+
+            content.append(
+                "\nCommand not in database.",
+                style=self.MUTED
+            )
+
+        elif status == ValidationStatus.RECOGNIZED:
+
+            if "Informational command." in validation.messages:
+
+                content.append(
+                    "\n✓ Informational command.",
+                    style=self.GREEN
+                )
+
+            else:
+
+                content.append(
+                    "\n✓ Known requirements satisfied.",
+                    style=self.GREEN
+                )
+
+        else:
+
+            issues = self.get_validation_issues(
+                validation
+            )
+
+            max_visible_issues = 2
+
+            if len(issues) <= max_visible_issues:
+
+                for issue in issues:
+
+                    content.append(
+                        f"\n! {issue}",
+                        style=color
+                    )
+
+            else:
+
+                content.append(
+                    f"\n! {issues[0]}",
+                    style=color
+                )
+
+                remaining = len(issues) - 1
+
+                content.append(
+                    f"\n+{remaining} more issues",
+                    style=self.MUTED
+                )
+
+        widget.update(content)
+
+    def render_validation(
+    self,
+    content: Text,
+    validation
+    ) -> None:
+        """Render validation results with state-aware colors."""
 
         self.render_section(
             content,
@@ -346,16 +610,42 @@ class OuSenApp(App):
 
         for message in validation.messages:
 
+            color = self.BLUE
+
+            if message == "All known required elements present.":
+                color = self.GREEN
+
+            elif message in {
+                "Required parameters are missing.",
+                "Required arguments are missing.",
+                "Some parameters require values."
+            }:
+                color = self.GOLD
+
             content.append(
                 f"• {message}\n",
-                style=self.BLUE
+                style=color
             )
 
         for flag in validation.missing_required:
 
             content.append(
                 f"! Missing required flag: {flag}\n",
-                style=self.RED
+                style=self.GOLD
+            )
+
+        for argument in validation.missing_arguments:
+
+            content.append(
+                f"! Missing required argument: <{argument}>\n",
+                style=self.GOLD
+            )
+
+        for flag in validation.missing_flag_values:
+
+            content.append(
+                f"! Missing value for: {flag}\n",
+                style=self.GOLD
             )
 
         for warning in validation.warnings:
@@ -366,7 +656,7 @@ class OuSenApp(App):
             )
 
         content.append(
-            "\nChecks are limited to known flag metadata.\n\n",
+            "\nChecks are limited to known command metadata.\n\n",
             style=self.MUTED
         )
 
@@ -412,6 +702,10 @@ class OuSenApp(App):
 
         self.current_parsed = parsed
 
+        validation = self.validator.validate(parsed)
+
+        self.render_validation_bar(validation)
+
         content = Text()
 
         widget = self.query_one(
@@ -439,7 +733,7 @@ class OuSenApp(App):
             )
 
             content.append(
-                f"'{parsed.command}' is not in the database yet.\n",
+                "This command is not in the database yet.\n",
                 style=self.BLUE
             )
 
@@ -519,6 +813,24 @@ class OuSenApp(App):
                     style=self.TEXT
                 )
 
+        # Argument definitions
+
+        argument_definitions = list(
+            command.get("arguments", [])
+        )
+
+        if subcommand:
+
+            argument_definitions = list(
+                subcommand.get("arguments", [])
+            )
+
+        self.render_arguments(
+            content,
+            argument_definitions,
+            parsed.arguments
+        )
+
         # Flag definitions
 
         definitions = list(
@@ -534,12 +846,11 @@ class OuSenApp(App):
         self.render_flags(
             content,
             definitions,
-            parsed.flags
+            parsed.flags,
+            parsed.missing_flag_values
         )
 
-        # Validation
-
-        validation = self.validator.validate(parsed)
+        # Detailed validation
 
         self.render_validation(
             content,

@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+from core.schema import validate_schema_version
+
 
 class CommandLoader:
     """Loads command definitions from JSON files."""
@@ -19,31 +21,40 @@ class CommandLoader:
     def load_all(self):
         """Load all command definitions."""
 
-        self.commands.clear()
-
         if not self.commands_dir.is_dir():
             raise FileNotFoundError(
                 f"Command directory not found: {self.commands_dir}"
             )
+
+        loaded_commands = {}
 
         for file_path in sorted(self.commands_dir.glob("*.json")):
             try:
                 with file_path.open("r", encoding="utf-8") as file:
                     data = json.load(file)
 
+                validate_schema_version(data)
+
                 name = data["name"]
 
-                if name in self.commands:
+                if name in loaded_commands:
                     raise ValueError(
                         f"Duplicate command: {name}"
                     )
 
-                self.commands[name] = data
+                loaded_commands[name] = data
 
-            except (OSError, json.JSONDecodeError, KeyError, ValueError) as error:
+            except (
+                OSError,
+                json.JSONDecodeError,
+                KeyError,
+                ValueError
+            ) as error:
                 raise ValueError(
                     f"Failed to load {file_path.name}: {error}"
                 ) from error
+
+        self.commands = loaded_commands
 
         return self.commands
 
