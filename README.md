@@ -50,7 +50,18 @@ Support is based on curated command metadata, not a complete implementation of e
 - For live mode: Zsh, Kitty with the `kitten` executable, and an available `XDG_RUNTIME_DIR`.
 - Internet access or a suitable local package cache for the initial dependency installation. The guide itself works offline.
 
-Download or clone this repository and open its root directory in a terminal. Keep the checkout in its intended permanent location.
+### Download
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YunusEmreDere/ousen-cli.git
+cd ousen-cli
+```
+
+Keep the checkout in its intended permanent location.
+
+### Install
 
 For standalone mode only:
 
