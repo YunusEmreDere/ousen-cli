@@ -1,0 +1,205 @@
+{
+    "schema_version": 1,
+    "name": "hashcat",
+    "title": "Hashcat",
+    "version": "Reference (not runtime-tested)",
+    "category": "Cybersecurity",
+    "description": "Offline password recovery and auditing utility. Selected options for authorized assessments; output and session files may contain sensitive data.",
+    "syntax": "hashcat [options]",
+    "documentation": "https://hashcat.net/wiki/",
+    "arguments": [],
+    "flags": [
+        {
+            "flag": "--help",
+            "aliases": [
+                "-h"
+            ],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--version",
+            "aliases": [
+                "-V"
+            ],
+            "description": "Print version information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-I",
+            "aliases": [
+                "--backend-info"
+            ],
+            "description": "Inspect local compute devices and backend APIs.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 5
+        },
+        {
+            "flag": "-H",
+            "aliases": [
+                "--hash-info",
+                "--example-hashes"
+            ],
+            "description": "Display reference information for supported hash types.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-b",
+            "aliases": [
+                "--benchmark"
+            ],
+            "description": "Measure local compute performance.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--status",
+            "aliases": [],
+            "description": "Enable periodic progress information.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--status-timer",
+            "aliases": [],
+            "description": "Set the interval for progress updates.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "--status-json",
+            "aliases": [],
+            "description": "Represent progress updates as JSON.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--session",
+            "aliases": [],
+            "description": "Assign a name to local session records.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<name>"
+        },
+        {
+            "flag": "--runtime",
+            "aliases": [],
+            "description": "Set a session duration limit.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "--hwmon-temp-abort",
+            "aliases": [],
+            "description": "Stop when a device reaches the specified temperature.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<celsius>"
+        },
+        {
+            "flag": "--quiet",
+            "aliases": [],
+            "description": "Reduce console messages.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-m",
+            "aliases": [
+                "--hash-type"
+            ],
+            "description": "Select the hash algorithm identifier.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 5,
+            "value_hint": "<id>"
+        },
+        {
+            "flag": "-a",
+            "aliases": [
+                "--attack-mode"
+            ],
+            "description": "Select the audit mode identifier.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<id>"
+        },
+        {
+            "flag": "-o",
+            "aliases": [
+                "--outfile"
+            ],
+            "description": "Choose the results file; protect recovered secrets.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<file>"
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Help",
+            "command": "hashcat --help",
+            "description": "Read available options."
+        },
+        {
+            "title": "Device inventory",
+            "command": "hashcat -I",
+            "description": "Inspect local devices without running an audit."
+        },
+        {
+            "title": "Hash reference",
+            "command": "hashcat -H",
+            "description": "Read hash-type reference information."
+        }
+    ]
+}

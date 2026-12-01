@@ -1,0 +1,133 @@
+{
+    "schema_version": 1,
+    "name": "john",
+    "title": "John the Ripper",
+    "version": "Reference (not runtime-tested)",
+    "category": "Cybersecurity",
+    "description": "Offline password security auditing utility. Selected options for authorized assessments; output and session files may contain sensitive data.",
+    "syntax": "john [options]",
+    "documentation": "https://www.openwall.com/john/doc/OPTIONS.shtml",
+    "arguments": [],
+    "flags": [
+        {
+            "flag": "--test",
+            "aliases": [],
+            "description": "Run local format benchmarks and self-tests (optional duration with =).",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--list",
+            "aliases": [],
+            "description": "Display a selected information category (Jumbo builds).",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<category>"
+        },
+        {
+            "flag": "--format",
+            "aliases": [],
+            "description": "Select the hash format used by the audit.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<format>"
+        },
+        {
+            "flag": "--status",
+            "aliases": [],
+            "description": "Read session progress; an optional name can be supplied with =.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--session",
+            "aliases": [],
+            "description": "Set the name used for session records.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<name>"
+        },
+        {
+            "flag": "--show",
+            "aliases": [],
+            "description": "Display previously recovered results; output may contain secrets.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--users",
+            "aliases": [],
+            "description": "Restrict the local input to named accounts.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<users>"
+        },
+        {
+            "flag": "--groups",
+            "aliases": [],
+            "description": "Restrict the local input by group.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<groups>"
+        },
+        {
+            "flag": "--shells",
+            "aliases": [],
+            "description": "Restrict local account input by shell.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<shells>"
+        },
+        {
+            "flag": "--wordlist",
+            "aliases": [],
+            "description": "Choose an input wordlist file.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 5,
+            "value_hint": "<file>"
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Local benchmark",
+            "command": "john --test",
+            "description": "Run local benchmarks without a password input file."
+        },
+        {
+            "title": "Format inventory",
+            "command": "john --list=formats",
+            "description": "List available hash formats in Jumbo builds."
+        }
+    ]
+}

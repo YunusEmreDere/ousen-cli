@@ -1,0 +1,217 @@
+{
+    "schema_version": 1,
+    "name": "tar",
+    "title": "GNU tar",
+    "version": "Reference (not runtime-tested)",
+    "category": "Linux",
+    "description": "Create, inspect and extract archives.",
+    "syntax": "tar [operation] [options] [files...]",
+    "documentation": "https://www.gnu.org/software/tar/manual/tar.html",
+    "arguments": [
+        {
+            "name": "file",
+            "description": "Archive member paths",
+            "position": 1,
+            "required": false,
+            "multiple": true,
+            "value_hint": "<file>"
+        }
+    ],
+    "flags": [
+        {
+            "flag": "--help",
+            "aliases": [],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--version",
+            "aliases": [],
+            "description": "Print version",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-c",
+            "aliases": [
+                "--create"
+            ],
+            "description": "Create an archive",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-t",
+            "aliases": [
+                "--list"
+            ],
+            "description": "List archive contents",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-x",
+            "aliases": [
+                "--extract"
+            ],
+            "description": "Extract archive contents",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-f",
+            "aliases": [
+                "--file"
+            ],
+            "description": "Select archive file",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<archive>"
+        },
+        {
+            "flag": "-v",
+            "aliases": [
+                "--verbose"
+            ],
+            "description": "Show processed files",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-z",
+            "aliases": [
+                "--gzip"
+            ],
+            "description": "Use gzip compression",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-C",
+            "aliases": [
+                "--directory"
+            ],
+            "description": "Change working directory",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<directory>"
+        },
+        {
+            "flag": "-j",
+            "aliases": [
+                "--bzip2"
+            ],
+            "description": "Use bzip2 compression.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-J",
+            "aliases": [
+                "--xz"
+            ],
+            "description": "Use xz compression.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--zstd",
+            "aliases": [],
+            "description": "Use Zstandard compression.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-k",
+            "aliases": [
+                "--keep-old-files"
+            ],
+            "description": "Do not overwrite existing files during extraction.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-W",
+            "aliases": [
+                "--verify"
+            ],
+            "description": "Compare written archive contents with source files.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--exclude",
+            "aliases": [],
+            "description": "Omit members matching a pattern.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<pattern>"
+        },
+        {
+            "flag": "-a",
+            "aliases": [
+                "--auto-compress"
+            ],
+            "description": "Choose compression from the archive suffix.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Example",
+            "command": "tar -t -f backup.tar",
+            "description": "Inspect archive members without extracting them."
+        }
+    ]
+}

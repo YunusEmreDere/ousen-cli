@@ -1,0 +1,117 @@
+{
+    "schema_version": 1,
+    "name": "chmod",
+    "title": "GNU chmod",
+    "version": "Reference (not runtime-tested)",
+    "category": "Linux",
+    "description": "Modify file permission bits.",
+    "syntax": "chmod [options] <mode> <file...>",
+    "documentation": "https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html",
+    "arguments": [
+        {
+            "name": "mode",
+            "description": "Symbolic or octal mode; use a separate mode argument in the supported syntax.",
+            "position": 1,
+            "required": true,
+            "multiple": false,
+            "value_hint": "<mode>"
+        },
+        {
+            "name": "file",
+            "description": "Files to modify",
+            "position": 2,
+            "required": true,
+            "multiple": true,
+            "value_hint": "<file>"
+        }
+    ],
+    "flags": [
+        {
+            "flag": "--help",
+            "aliases": [],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--version",
+            "aliases": [],
+            "description": "Print version",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-v",
+            "aliases": [
+                "--verbose"
+            ],
+            "description": "Describe changes",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-c",
+            "aliases": [
+                "--changes"
+            ],
+            "description": "Report changed permissions",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-R",
+            "aliases": [
+                "--recursive"
+            ],
+            "description": "Apply recursively",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-f",
+            "aliases": [
+                "--silent",
+                "--quiet"
+            ],
+            "description": "Suppress most error messages.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--preserve-root",
+            "aliases": [],
+            "description": "Protect the root directory during recursive changes.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Example",
+            "command": "chmod -v u+x script.sh",
+            "description": "Add owner execute permission to a local script."
+        }
+    ]
+}

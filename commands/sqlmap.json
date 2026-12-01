@@ -1,0 +1,203 @@
+{
+    "schema_version": 1,
+    "name": "sqlmap",
+    "title": "SQLMap",
+    "version": "Reference (not runtime-tested)",
+    "category": "Cybersecurity",
+    "description": "SQL injection assessment utility for authorized environments. Selected options for authorized assessments; output and session files may contain sensitive data.",
+    "syntax": "sqlmap [options]",
+    "documentation": "https://github.com/sqlmapproject/sqlmap/wiki/Usage",
+    "arguments": [],
+    "flags": [
+        {
+            "flag": "-h",
+            "aliases": [
+                "--help"
+            ],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-hh",
+            "aliases": [],
+            "description": "Display extended help",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--version",
+            "aliases": [],
+            "description": "Print version information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-v",
+            "aliases": [],
+            "description": "Select the console message detail level.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<level>"
+        },
+        {
+            "flag": "--timeout",
+            "aliases": [],
+            "description": "Set the network response timeout.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "--delay",
+            "aliases": [],
+            "description": "Pause between HTTP requests.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "--output-dir",
+            "aliases": [],
+            "description": "Choose the directory used for reports and session data.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<directory>"
+        },
+        {
+            "flag": "--offline",
+            "aliases": [],
+            "description": "Use existing session data without network requests.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--disable-coloring",
+            "aliases": [],
+            "description": "Do not use colored console output.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--dependencies",
+            "aliases": [],
+            "description": "Report missing optional dependencies.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--tmp-dir",
+            "aliases": [],
+            "description": "Set the directory for temporary files.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<directory>"
+        },
+        {
+            "flag": "--eta",
+            "aliases": [],
+            "description": "Display an estimated completion time.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-u",
+            "aliases": [
+                "--url"
+            ],
+            "description": "Specify the input URL for an authorized assessment.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 5,
+            "value_hint": "<url>"
+        },
+        {
+            "flag": "-r",
+            "aliases": [],
+            "description": "Load a saved HTTP request file.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "--method",
+            "aliases": [],
+            "description": "Select the HTTP method.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<method>"
+        },
+        {
+            "flag": "--batch",
+            "aliases": [],
+            "description": "Use default responses to interactive prompts.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--flush-session",
+            "aliases": [],
+            "description": "Discard cached session data for the current target.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Help",
+            "command": "sqlmap -h",
+            "description": "Read introductory usage."
+        }
+    ]
+}

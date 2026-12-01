@@ -1,0 +1,222 @@
+{
+    "schema_version": 1,
+    "name": "ss",
+    "title": "Socket statistics",
+    "version": "Reference (not runtime-tested)",
+    "category": "Networking",
+    "description": "Inspect local network sockets.",
+    "syntax": "ss [options] [filter]",
+    "documentation": "https://man7.org/linux/man-pages/man8/ss.8.html",
+    "arguments": [
+        {
+            "name": "filter",
+            "description": "Socket selection expression",
+            "position": 1,
+            "required": false,
+            "multiple": true,
+            "value_hint": "<filter>"
+        }
+    ],
+    "flags": [
+        {
+            "flag": "--help",
+            "aliases": [
+                "-h"
+            ],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-V",
+            "aliases": [
+                "--version"
+            ],
+            "description": "Print version",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-t",
+            "aliases": [
+                "--tcp"
+            ],
+            "description": "Select TCP sockets",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-u",
+            "aliases": [
+                "--udp"
+            ],
+            "description": "Select UDP sockets",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-l",
+            "aliases": [
+                "--listening"
+            ],
+            "description": "Select listening sockets",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-n",
+            "aliases": [
+                "--numeric"
+            ],
+            "description": "Use numeric addresses and ports",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-a",
+            "aliases": [
+                "--all"
+            ],
+            "description": "Include listening and non-listening sockets",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-p",
+            "aliases": [
+                "--processes"
+            ],
+            "description": "Show associated processes",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-s",
+            "aliases": [
+                "--summary"
+            ],
+            "description": "Summarize socket statistics.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-4",
+            "aliases": [
+                "--ipv4"
+            ],
+            "description": "Restrict results to IPv4.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-6",
+            "aliases": [
+                "--ipv6"
+            ],
+            "description": "Restrict results to IPv6.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-x",
+            "aliases": [
+                "--unix"
+            ],
+            "description": "List Unix domain sockets.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-e",
+            "aliases": [
+                "--extended"
+            ],
+            "description": "Include additional socket metadata.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-i",
+            "aliases": [
+                "--info"
+            ],
+            "description": "Display internal TCP information.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-o",
+            "aliases": [
+                "--options"
+            ],
+            "description": "Include timer information.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-m",
+            "aliases": [
+                "--memory"
+            ],
+            "description": "Display socket memory usage.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Example",
+            "command": "ss -t -l -n",
+            "description": "List listening TCP sockets using numeric addresses."
+        }
+    ]
+}

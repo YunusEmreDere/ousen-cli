@@ -1,0 +1,191 @@
+{
+    "schema_version": 1,
+    "name": "hydra",
+    "title": "THC Hydra",
+    "version": "reference (unverified)",
+    "category": "Cybersecurity",
+    "description": "Authentication security assessment tool for authorized environments. Reference entries describe options only; no commands are executed.",
+    "syntax": "hydra [options]",
+    "documentation": "https://github.com/vanhauser-thc/thc-hydra/blob/master/hydra.1",
+    "arguments": [],
+    "flags": [
+        {
+            "flag": "-h",
+            "aliases": [],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-U",
+            "aliases": [],
+            "description": "Display module-specific usage information",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<module>"
+        },
+        {
+            "flag": "-l",
+            "aliases": [],
+            "description": "Provide a single login name.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<username>"
+        },
+        {
+            "flag": "-L",
+            "aliases": [],
+            "description": "Provide a file containing usernames.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "-p",
+            "aliases": [],
+            "description": "Provide a single password to try.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<password>"
+        },
+        {
+            "flag": "-P",
+            "aliases": [],
+            "description": "Specify the password list to use.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "-s",
+            "aliases": [],
+            "description": "Specify a non-default service port.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<port>"
+        },
+        {
+            "flag": "-V",
+            "aliases": [],
+            "description": "Display attempted username and password combinations. Output may contain sensitive information.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-t",
+            "aliases": [],
+            "description": "Specify the number of parallel connections.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<number>"
+        },
+        {
+            "flag": "-w",
+            "aliases": [],
+            "description": "Specify the response timeout in seconds.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "-f",
+            "aliases": [],
+            "description": "Stop after the first valid credential is found for a host.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-d",
+            "aliases": [],
+            "description": "Display debugging output; it may contain sensitive information.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-v",
+            "aliases": [],
+            "description": "Enable verbose output.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-W",
+            "aliases": [],
+            "description": "Specify the delay between connections per task.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "-S",
+            "aliases": [],
+            "description": "Enable SSL/TLS connections.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-o",
+            "aliases": [],
+            "description": "Save results to a file that may contain sensitive information.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<file>"
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Help",
+            "command": "hydra -h",
+            "description": "Read the available options without initiating a test."
+        }
+    ]
+}

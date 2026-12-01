@@ -1,0 +1,235 @@
+{
+    "schema_version": 1,
+    "name": "ffuf",
+    "title": "FFUF",
+    "version": "Reference (not runtime-tested)",
+    "category": "Cybersecurity",
+    "description": "Web fuzzing utility for authorized testing. Selected options for authorized assessments; output and session files may contain sensitive data.",
+    "syntax": "ffuf [options]",
+    "documentation": "https://github.com/ffuf/ffuf",
+    "arguments": [],
+    "flags": [
+        {
+            "flag": "-h",
+            "aliases": [],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-V",
+            "aliases": [],
+            "description": "Print version information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-config",
+            "aliases": [],
+            "description": "Read settings from a configuration file.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "-timeout",
+            "aliases": [],
+            "description": "Maximum time to wait for an HTTP response.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "-rate",
+            "aliases": [],
+            "description": "Set a request-per-second ceiling.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<requests>"
+        },
+        {
+            "flag": "-maxtime",
+            "aliases": [],
+            "description": "Limit the overall job duration.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "-v",
+            "aliases": [],
+            "description": "Include extra result details.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-s",
+            "aliases": [],
+            "description": "Reduce console output.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-noninteractive",
+            "aliases": [],
+            "description": "Run without the interactive console.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-json",
+            "aliases": [],
+            "description": "Use JSON Lines for console results.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-o",
+            "aliases": [],
+            "description": "Write results to a file.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "-of",
+            "aliases": [],
+            "description": "Choose the report serialization format.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<format>"
+        },
+        {
+            "flag": "-debug-log",
+            "aliases": [],
+            "description": "Write internal diagnostics to a file.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "-u",
+            "aliases": [],
+            "description": "Specify the input URL.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 5,
+            "value_hint": "<url>"
+        },
+        {
+            "flag": "-w",
+            "aliases": [],
+            "description": "Read input entries from a file.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 5,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "-H",
+            "aliases": [],
+            "description": "Provide an HTTP header.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<header>"
+        },
+        {
+            "flag": "-X",
+            "aliases": [],
+            "description": "Choose an HTTP method.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<method>"
+        },
+        {
+            "flag": "-mc",
+            "aliases": [],
+            "description": "Select HTTP response status codes to include.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<codes>"
+        },
+        {
+            "flag": "-fc",
+            "aliases": [],
+            "description": "Exclude HTTP response status codes.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<codes>"
+        },
+        {
+            "flag": "-fs",
+            "aliases": [],
+            "description": "Exclude responses of selected sizes.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<size>"
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Help",
+            "command": "ffuf -h",
+            "description": "Read the command reference."
+        }
+    ]
+}

@@ -1,0 +1,623 @@
+{
+    "schema_version": 1,
+    "name": "docker",
+    "title": "Docker CLI",
+    "version": "Reference (not runtime-tested)",
+    "category": "DevOps",
+    "description": "Manage container resources. Selected single-level commands only. The guide recognizes one immediate subcommand; global options before it and nested commands are outside this version.",
+    "syntax": "docker <command> [options]",
+    "documentation": "https://docs.docker.com/reference/cli/docker/",
+    "arguments": [],
+    "flags": [
+        {
+            "flag": "--help",
+            "aliases": [],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--version",
+            "aliases": [
+                "-v"
+            ],
+            "description": "Print CLI version",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--context",
+            "aliases": [],
+            "description": "Select a Docker context.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<context>"
+        },
+        {
+            "flag": "--config",
+            "aliases": [],
+            "description": "Choose CLI configuration directory.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<directory>"
+        }
+    ],
+    "subcommands": [
+        {
+            "name": "ps",
+            "description": "List containers",
+            "syntax": "ps [options]",
+            "flags": [
+                {
+                    "flag": "-a",
+                    "aliases": [
+                        "--all"
+                    ],
+                    "description": "Include stopped containers",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "-q",
+                    "aliases": [
+                        "--quiet"
+                    ],
+                    "description": "Print container IDs only",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "-s",
+                    "aliases": [
+                        "--size"
+                    ],
+                    "description": "Include container disk usage.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--format",
+                    "aliases": [],
+                    "description": "Choose output fields or a template.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<format>"
+                },
+                {
+                    "flag": "-f",
+                    "aliases": [
+                        "--filter"
+                    ],
+                    "description": "Filter containers by a condition.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<filter>"
+                },
+                {
+                    "flag": "--no-trunc",
+                    "aliases": [],
+                    "description": "Do not shorten displayed fields.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": []
+        },
+        {
+            "name": "images",
+            "description": "List images",
+            "syntax": "images [options]",
+            "flags": [
+                {
+                    "flag": "-q",
+                    "aliases": [
+                        "--quiet"
+                    ],
+                    "description": "Print image IDs only",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "-a",
+                    "aliases": [
+                        "--all"
+                    ],
+                    "description": "Include intermediate images",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "--digests",
+                    "aliases": [],
+                    "description": "Include image digests.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--format",
+                    "aliases": [],
+                    "description": "Select output formatting.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<format>"
+                },
+                {
+                    "flag": "-f",
+                    "aliases": [
+                        "--filter"
+                    ],
+                    "description": "Filter image entries.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<filter>"
+                }
+            ],
+            "arguments": []
+        },
+        {
+            "name": "logs",
+            "description": "Read container logs",
+            "syntax": "logs [options]",
+            "flags": [
+                {
+                    "flag": "-f",
+                    "aliases": [
+                        "--follow"
+                    ],
+                    "description": "Follow log output",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "--tail",
+                    "aliases": [],
+                    "description": "Limit displayed lines",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 4,
+                    "value_hint": "<lines>"
+                },
+                {
+                    "flag": "-t",
+                    "aliases": [
+                        "--timestamps"
+                    ],
+                    "description": "Include timestamps",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "--since",
+                    "aliases": [],
+                    "description": "Include logs from a specified time.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<time>"
+                },
+                {
+                    "flag": "--until",
+                    "aliases": [],
+                    "description": "Include logs up to a specified time.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<time>"
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "container",
+                    "description": "Container name or ID",
+                    "position": 1,
+                    "required": true,
+                    "multiple": false,
+                    "value_hint": "<container>"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Show version information",
+            "syntax": "version [options]",
+            "flags": [],
+            "arguments": []
+        },
+        {
+            "name": "info",
+            "description": "Show engine information",
+            "syntax": "info [options]",
+            "flags": [],
+            "arguments": []
+        },
+        {
+            "name": "inspect",
+            "description": "Read detailed resource metadata.",
+            "syntax": "inspect [options] <object>",
+            "flags": [
+                {
+                    "flag": "-f",
+                    "aliases": [
+                        "--format"
+                    ],
+                    "description": "Format the result using a template.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<format>"
+                },
+                {
+                    "flag": "--type",
+                    "aliases": [],
+                    "description": "Restrict the resource type.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<type>"
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "object",
+                    "description": "Container or other Docker object",
+                    "position": 1,
+                    "required": true,
+                    "multiple": true,
+                    "value_hint": "<object>"
+                }
+            ]
+        },
+        {
+            "name": "run",
+            "description": "Create and start a container.",
+            "syntax": "run [options] <image> <command>",
+            "flags": [
+                {
+                    "flag": "-d",
+                    "aliases": [
+                        "--detach"
+                    ],
+                    "description": "Run in the background.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-i",
+                    "aliases": [
+                        "--interactive"
+                    ],
+                    "description": "Keep standard input open.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-t",
+                    "aliases": [
+                        "--tty"
+                    ],
+                    "description": "Allocate a terminal.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--rm",
+                    "aliases": [],
+                    "description": "Remove the container after exit.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--name",
+                    "aliases": [],
+                    "description": "Set the container name.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<name>"
+                },
+                {
+                    "flag": "-p",
+                    "aliases": [
+                        "--publish"
+                    ],
+                    "description": "Publish a container port.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<mapping>"
+                },
+                {
+                    "flag": "-v",
+                    "aliases": [
+                        "--volume"
+                    ],
+                    "description": "Mount a volume or host path.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<mount>"
+                },
+                {
+                    "flag": "-e",
+                    "aliases": [
+                        "--env"
+                    ],
+                    "description": "Set an environment variable; avoid embedding secrets.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<variable>"
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "image",
+                    "description": "Container image",
+                    "position": 1,
+                    "required": true,
+                    "multiple": false,
+                    "value_hint": "<image>"
+                },
+                {
+                    "name": "command",
+                    "description": "Optional container command",
+                    "position": 2,
+                    "required": false,
+                    "multiple": true,
+                    "value_hint": "<command>"
+                }
+            ]
+        },
+        {
+            "name": "exec",
+            "description": "Run a command inside an existing container.",
+            "syntax": "exec [options] <container> <command>",
+            "flags": [
+                {
+                    "flag": "-i",
+                    "aliases": [
+                        "--interactive"
+                    ],
+                    "description": "Keep input open.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-t",
+                    "aliases": [
+                        "--tty"
+                    ],
+                    "description": "Allocate a terminal.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-w",
+                    "aliases": [
+                        "--workdir"
+                    ],
+                    "description": "Select a working directory.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<directory>"
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "container",
+                    "description": "Container name or ID",
+                    "position": 1,
+                    "required": true,
+                    "multiple": false,
+                    "value_hint": "<container>"
+                },
+                {
+                    "name": "command",
+                    "description": "Command and arguments",
+                    "position": 2,
+                    "required": true,
+                    "multiple": true,
+                    "value_hint": "<command>"
+                }
+            ]
+        },
+        {
+            "name": "build",
+            "description": "Build an image from a context.",
+            "syntax": "build [options] <context>",
+            "flags": [
+                {
+                    "flag": "-t",
+                    "aliases": [
+                        "--tag"
+                    ],
+                    "description": "Assign an image tag.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<tag>"
+                },
+                {
+                    "flag": "-f",
+                    "aliases": [
+                        "--file"
+                    ],
+                    "description": "Specify the Dockerfile.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<file>"
+                },
+                {
+                    "flag": "--no-cache",
+                    "aliases": [],
+                    "description": "Do not reuse cached build layers.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "context",
+                    "description": "Build context path or URL",
+                    "position": 1,
+                    "required": true,
+                    "multiple": false,
+                    "value_hint": "<context>"
+                }
+            ]
+        },
+        {
+            "name": "start",
+            "description": "Start a stopped container.",
+            "syntax": "start [options] <container>",
+            "flags": [],
+            "arguments": [
+                {
+                    "name": "container",
+                    "description": "Container name or ID",
+                    "position": 1,
+                    "required": true,
+                    "multiple": true,
+                    "value_hint": "<container>"
+                }
+            ]
+        },
+        {
+            "name": "stop",
+            "description": "Request a container shutdown.",
+            "syntax": "stop [options] <container>",
+            "flags": [],
+            "arguments": [
+                {
+                    "name": "container",
+                    "description": "Container name or ID",
+                    "position": 1,
+                    "required": true,
+                    "multiple": true,
+                    "value_hint": "<container>"
+                }
+            ]
+        },
+        {
+            "name": "pull",
+            "description": "Download an image.",
+            "syntax": "pull [options] <image>",
+            "flags": [],
+            "arguments": [
+                {
+                    "name": "image",
+                    "description": "Image reference",
+                    "position": 1,
+                    "required": true,
+                    "multiple": false,
+                    "value_hint": "<image>"
+                }
+            ]
+        }
+    ],
+    "examples": [
+        {
+            "title": "Containers",
+            "command": "docker ps -a",
+            "description": "List all local containers."
+        }
+    ]
+}

@@ -1,0 +1,262 @@
+{
+    "schema_version": 1,
+    "name": "curl",
+    "title": "curl",
+    "version": "Reference (not runtime-tested)",
+    "category": "Networking",
+    "description": "Transfer data using supported network protocols.",
+    "syntax": "curl [options] [url...]",
+    "documentation": "https://curl.se/docs/manpage.html",
+    "arguments": [
+        {
+            "name": "url",
+            "description": "Resource URL",
+            "position": 1,
+            "required": false,
+            "multiple": true,
+            "value_hint": "<url>"
+        }
+    ],
+    "flags": [
+        {
+            "flag": "--help",
+            "aliases": [
+                "-h"
+            ],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--version",
+            "aliases": [
+                "-V"
+            ],
+            "description": "Print version",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-I",
+            "aliases": [
+                "--head"
+            ],
+            "description": "Request headers only",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-v",
+            "aliases": [
+                "--verbose"
+            ],
+            "description": "Show transfer diagnostics",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-L",
+            "aliases": [
+                "--location"
+            ],
+            "description": "Follow redirects",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-o",
+            "aliases": [
+                "--output"
+            ],
+            "description": "Save output to a file",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "--max-time",
+            "aliases": [],
+            "description": "Limit transfer duration",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "-s",
+            "aliases": [
+                "--silent"
+            ],
+            "description": "Suppress progress output",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-X",
+            "aliases": [
+                "--request"
+            ],
+            "description": "Specify the HTTP method string.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<method>"
+        },
+        {
+            "flag": "-H",
+            "aliases": [
+                "--header"
+            ],
+            "description": "Supply an HTTP header; avoid exposing secrets.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<header>"
+        },
+        {
+            "flag": "-d",
+            "aliases": [
+                "--data"
+            ],
+            "description": "Send request body data.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<data>"
+        },
+        {
+            "flag": "-F",
+            "aliases": [
+                "--form"
+            ],
+            "description": "Send a multipart form field.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<field>"
+        },
+        {
+            "flag": "-O",
+            "aliases": [
+                "--remote-name"
+            ],
+            "description": "Save using the remote file name.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-S",
+            "aliases": [
+                "--show-error"
+            ],
+            "description": "Display errors even in silent mode.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-f",
+            "aliases": [
+                "--fail"
+            ],
+            "description": "Treat HTTP error status as a failed transfer.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "--connect-timeout",
+            "aliases": [],
+            "description": "Limit time spent establishing a connection.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "-4",
+            "aliases": [
+                "--ipv4"
+            ],
+            "description": "Use IPv4 addresses only.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-6",
+            "aliases": [
+                "--ipv6"
+            ],
+            "description": "Use IPv6 addresses only.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-A",
+            "aliases": [
+                "--user-agent"
+            ],
+            "description": "Set the HTTP user agent.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<agent>"
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Example",
+            "command": "curl -I https://example.com",
+            "description": "Request response headers from the example domain."
+        }
+    ]
+}

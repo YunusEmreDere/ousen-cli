@@ -1,0 +1,267 @@
+{
+    "schema_version": 1,
+    "name": "grep",
+    "title": "GNU grep",
+    "version": "Reference (not runtime-tested)",
+    "category": "Linux",
+    "description": "Search text for matching patterns. The guide covers positional patterns, not every alternate expression syntax.",
+    "syntax": "grep [options] <pattern> [file...]",
+    "documentation": "https://www.gnu.org/software/grep/manual/grep.html",
+    "arguments": [
+        {
+            "name": "pattern",
+            "description": "Search expression",
+            "position": 1,
+            "required": true,
+            "multiple": false,
+            "value_hint": "<pattern>"
+        },
+        {
+            "name": "file",
+            "description": "Input files",
+            "position": 2,
+            "required": false,
+            "multiple": true,
+            "value_hint": "<file>"
+        }
+    ],
+    "flags": [
+        {
+            "flag": "--help",
+            "aliases": [],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--version",
+            "aliases": [],
+            "description": "Print version",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-i",
+            "aliases": [
+                "--ignore-case"
+            ],
+            "description": "Ignore case",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-n",
+            "aliases": [
+                "--line-number"
+            ],
+            "description": "Show line numbers",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-v",
+            "aliases": [
+                "--invert-match"
+            ],
+            "description": "Select nonmatching lines",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-F",
+            "aliases": [
+                "--fixed-strings"
+            ],
+            "description": "Treat patterns as literal text",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-E",
+            "aliases": [
+                "--extended-regexp"
+            ],
+            "description": "Use extended regular expressions",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-c",
+            "aliases": [
+                "--count"
+            ],
+            "description": "Count matching lines",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-r",
+            "aliases": [
+                "--recursive"
+            ],
+            "description": "Search files in subdirectories.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 5
+        },
+        {
+            "flag": "-R",
+            "aliases": [
+                "--dereference-recursive"
+            ],
+            "description": "Search recursively and follow symbolic links.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-w",
+            "aliases": [
+                "--word-regexp"
+            ],
+            "description": "Require a whole-word match.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-x",
+            "aliases": [
+                "--line-regexp"
+            ],
+            "description": "Require the complete line to match.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-l",
+            "aliases": [
+                "--files-with-matches"
+            ],
+            "description": "List matching file names.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-o",
+            "aliases": [
+                "--only-matching"
+            ],
+            "description": "Print just the matching fragments.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-A",
+            "aliases": [
+                "--after-context"
+            ],
+            "description": "Include following context lines.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<lines>"
+        },
+        {
+            "flag": "-B",
+            "aliases": [
+                "--before-context"
+            ],
+            "description": "Include preceding context lines.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<lines>"
+        },
+        {
+            "flag": "-C",
+            "aliases": [
+                "--context"
+            ],
+            "description": "Include context on both sides.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<lines>"
+        },
+        {
+            "flag": "-m",
+            "aliases": [
+                "--max-count"
+            ],
+            "description": "Limit matching lines per file.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<count>"
+        },
+        {
+            "flag": "-q",
+            "aliases": [
+                "--quiet",
+                "--silent"
+            ],
+            "description": "Suppress ordinary output; inspect the exit status.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Example",
+            "command": "grep -n -i example README.md",
+            "description": "Find matching lines with line numbers."
+        }
+    ]
+}

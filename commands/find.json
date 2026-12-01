@@ -1,0 +1,190 @@
+{
+    "schema_version": 1,
+    "name": "find",
+    "title": "GNU find",
+    "version": "Reference (not runtime-tested)",
+    "category": "Linux",
+    "description": "Search directory trees using matching expressions.",
+    "syntax": "find [path] [expression]",
+    "documentation": "https://www.gnu.org/software/findutils/manual/html_mono/find.html",
+    "arguments": [
+        {
+            "name": "path",
+            "description": "Starting search path",
+            "position": 1,
+            "required": false,
+            "multiple": true,
+            "value_hint": "<path>"
+        }
+    ],
+    "flags": [
+        {
+            "flag": "--help",
+            "aliases": [],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--version",
+            "aliases": [],
+            "description": "Print version",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-name",
+            "aliases": [],
+            "description": "Match a file name pattern",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<pattern>"
+        },
+        {
+            "flag": "-iname",
+            "aliases": [],
+            "description": "Match a name without case sensitivity",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<pattern>"
+        },
+        {
+            "flag": "-type",
+            "aliases": [],
+            "description": "Select a file type",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<type>"
+        },
+        {
+            "flag": "-maxdepth",
+            "aliases": [],
+            "description": "Limit traversal depth",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<depth>"
+        },
+        {
+            "flag": "-print",
+            "aliases": [],
+            "description": "Print matching paths",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-mindepth",
+            "aliases": [],
+            "description": "Skip results above this depth.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<depth>"
+        },
+        {
+            "flag": "-size",
+            "aliases": [],
+            "description": "Match file sizes using find size syntax.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<size>"
+        },
+        {
+            "flag": "-mtime",
+            "aliases": [],
+            "description": "Match modification age in whole-day units.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<days>"
+        },
+        {
+            "flag": "-empty",
+            "aliases": [],
+            "description": "Match empty regular files or directories.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-user",
+            "aliases": [],
+            "description": "Match file ownership by user.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<user>"
+        },
+        {
+            "flag": "-group",
+            "aliases": [],
+            "description": "Match file ownership by group.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<group>"
+        },
+        {
+            "flag": "-perm",
+            "aliases": [],
+            "description": "Match permission bits.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<mode>"
+        },
+        {
+            "flag": "-print0",
+            "aliases": [],
+            "description": "Write paths separated by NUL bytes.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Example",
+            "command": "find . -maxdepth 1 -type f",
+            "description": "List regular files in the current directory."
+        }
+    ]
+}

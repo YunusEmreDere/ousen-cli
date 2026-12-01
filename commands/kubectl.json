@@ -1,0 +1,482 @@
+{
+    "schema_version": 1,
+    "name": "kubectl",
+    "title": "kubectl",
+    "version": "Reference (not runtime-tested)",
+    "category": "DevOps",
+    "description": "Inspect Kubernetes resources. Selected single-level commands only. The guide recognizes one immediate subcommand; global options before it and nested commands are outside this version.",
+    "syntax": "kubectl <command> [options]",
+    "documentation": "https://kubernetes.io/docs/reference/kubectl/",
+    "arguments": [],
+    "flags": [
+        {
+            "flag": "--help",
+            "aliases": [],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-n",
+            "aliases": [
+                "--namespace"
+            ],
+            "description": "Select namespace",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<namespace>"
+        },
+        {
+            "flag": "--context",
+            "aliases": [],
+            "description": "Select kubeconfig context",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<context>"
+        },
+        {
+            "flag": "--kubeconfig",
+            "aliases": [],
+            "description": "Select a kubeconfig file.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "--request-timeout",
+            "aliases": [],
+            "description": "Limit individual API requests.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<duration>"
+        }
+    ],
+    "subcommands": [
+        {
+            "name": "get",
+            "description": "List or retrieve resources",
+            "syntax": "get [options]",
+            "flags": [
+                {
+                    "flag": "-o",
+                    "aliases": [
+                        "--output"
+                    ],
+                    "description": "Choose output format",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 4,
+                    "value_hint": "<format>"
+                },
+                {
+                    "flag": "-A",
+                    "aliases": [
+                        "--all-namespaces"
+                    ],
+                    "description": "Include all namespaces",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "-w",
+                    "aliases": [
+                        "--watch"
+                    ],
+                    "description": "Watch resource changes",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "-l",
+                    "aliases": [
+                        "--selector"
+                    ],
+                    "description": "Select labels",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 4,
+                    "value_hint": "<selector>"
+                },
+                {
+                    "flag": "--show-labels",
+                    "aliases": [],
+                    "description": "Include resource labels in output.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--field-selector",
+                    "aliases": [],
+                    "description": "Filter by supported resource fields.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<selector>"
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "resource",
+                    "description": "Resource type or name",
+                    "position": 1,
+                    "required": true,
+                    "multiple": true,
+                    "value_hint": "<resource>"
+                }
+            ]
+        },
+        {
+            "name": "describe",
+            "description": "Display resource details",
+            "syntax": "describe [options]",
+            "flags": [
+                {
+                    "flag": "-l",
+                    "aliases": [
+                        "--selector"
+                    ],
+                    "description": "Filter resources by labels.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<selector>"
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "resource",
+                    "description": "Resource type or name",
+                    "position": 1,
+                    "required": true,
+                    "multiple": true,
+                    "value_hint": "<resource>"
+                }
+            ]
+        },
+        {
+            "name": "version",
+            "description": "Show version information",
+            "syntax": "version [options]",
+            "flags": [
+                {
+                    "flag": "--client",
+                    "aliases": [],
+                    "description": "Show client version only",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                }
+            ],
+            "arguments": []
+        },
+        {
+            "name": "logs",
+            "description": "Read pod logs",
+            "syntax": "logs [options]",
+            "flags": [
+                {
+                    "flag": "-c",
+                    "aliases": [
+                        "--container"
+                    ],
+                    "description": "Select container",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 4,
+                    "value_hint": "<container>"
+                },
+                {
+                    "flag": "--tail",
+                    "aliases": [],
+                    "description": "Limit displayed lines",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 4,
+                    "value_hint": "<lines>"
+                },
+                {
+                    "flag": "-f",
+                    "aliases": [
+                        "--follow"
+                    ],
+                    "description": "Follow new log entries.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-p",
+                    "aliases": [
+                        "--previous"
+                    ],
+                    "description": "Read the previous container instance logs.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--since",
+                    "aliases": [],
+                    "description": "Limit logs to a recent duration.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<duration>"
+                },
+                {
+                    "flag": "--timestamps",
+                    "aliases": [],
+                    "description": "Include timestamps.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "pod",
+                    "description": "Pod or workload name",
+                    "position": 1,
+                    "required": true,
+                    "multiple": false,
+                    "value_hint": "<pod>"
+                }
+            ]
+        },
+        {
+            "name": "explain",
+            "description": "Read Kubernetes API field documentation.",
+            "syntax": "explain [options] <resource>",
+            "flags": [
+                {
+                    "flag": "--recursive",
+                    "aliases": [],
+                    "description": "Include nested field names.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--api-version",
+                    "aliases": [],
+                    "description": "Select an API version.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<version>"
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "resource",
+                    "description": "Resource or field path",
+                    "position": 1,
+                    "required": true,
+                    "multiple": false,
+                    "value_hint": "<resource>"
+                }
+            ]
+        },
+        {
+            "name": "apply",
+            "description": "Create or update resources from declarations.",
+            "syntax": "apply [options]",
+            "flags": [
+                {
+                    "flag": "-f",
+                    "aliases": [
+                        "--filename"
+                    ],
+                    "description": "Read resource definitions from a file.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<file>"
+                },
+                {
+                    "flag": "--dry-run",
+                    "aliases": [],
+                    "description": "Preview using the selected dry-run strategy.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<strategy>"
+                },
+                {
+                    "flag": "-k",
+                    "aliases": [
+                        "--kustomize"
+                    ],
+                    "description": "Use a Kustomize directory.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<directory>"
+                }
+            ],
+            "arguments": []
+        },
+        {
+            "name": "exec",
+            "description": "Run a command inside a container in a pod.",
+            "syntax": "exec [options] <pod> <command>",
+            "flags": [
+                {
+                    "flag": "-i",
+                    "aliases": [
+                        "--stdin"
+                    ],
+                    "description": "Pass standard input.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-t",
+                    "aliases": [
+                        "--tty"
+                    ],
+                    "description": "Allocate a terminal.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-c",
+                    "aliases": [
+                        "--container"
+                    ],
+                    "description": "Select the container.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<container>"
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "pod",
+                    "description": "Pod or supported resource",
+                    "position": 1,
+                    "required": true,
+                    "multiple": false,
+                    "value_hint": "<pod>"
+                },
+                {
+                    "name": "command",
+                    "description": "Command after the option separator",
+                    "position": 2,
+                    "required": true,
+                    "multiple": true,
+                    "value_hint": "<command>"
+                }
+            ]
+        },
+        {
+            "name": "top",
+            "description": "Read resource usage metrics.",
+            "syntax": "top [options] <resource> <name>",
+            "flags": [
+                {
+                    "flag": "-A",
+                    "aliases": [
+                        "--all-namespaces"
+                    ],
+                    "description": "Include all namespaces for pod metrics.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "resource",
+                    "description": "nodes or pods",
+                    "position": 1,
+                    "required": true,
+                    "multiple": false,
+                    "value_hint": "<resource>"
+                },
+                {
+                    "name": "name",
+                    "description": "Optional resource name",
+                    "position": 2,
+                    "required": false,
+                    "multiple": false,
+                    "value_hint": "<name>"
+                }
+            ]
+        }
+    ],
+    "examples": [
+        {
+            "title": "Client version",
+            "command": "kubectl version --client",
+            "description": "Display local client version."
+        }
+    ]
+}

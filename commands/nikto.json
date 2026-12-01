@@ -1,0 +1,187 @@
+{
+    "schema_version": 1,
+    "name": "nikto",
+    "title": "Nikto",
+    "version": "Reference (not runtime-tested)",
+    "category": "Cybersecurity",
+    "description": "Web server security assessment utility. Selected options for authorized assessments; output and session files may contain sensitive data.",
+    "syntax": "nikto [options]",
+    "documentation": "https://github.com/sullo/nikto/wiki",
+    "arguments": [],
+    "flags": [
+        {
+            "flag": "-Help",
+            "aliases": [
+                "-h",
+                "-help"
+            ],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-Version",
+            "aliases": [
+                "-version"
+            ],
+            "description": "Print version information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-output",
+            "aliases": [
+                "-o"
+            ],
+            "description": "Save the report to a file.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "-Format",
+            "aliases": [],
+            "description": "Choose the report file format.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<format>"
+        },
+        {
+            "flag": "-timeout",
+            "aliases": [],
+            "description": "Limit the response wait for a request.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "-maxtime",
+            "aliases": [],
+            "description": "Limit assessment duration per host.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<duration>"
+        },
+        {
+            "flag": "-Pause",
+            "aliases": [],
+            "description": "Insert a delay between checks.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<seconds>"
+        },
+        {
+            "flag": "-config",
+            "aliases": [],
+            "description": "Load a specified configuration file.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "-list-plugins",
+            "aliases": [],
+            "description": "List available plugins.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-nointeractive",
+            "aliases": [],
+            "description": "Disable interactive controls.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-dbcheck",
+            "aliases": [],
+            "description": "Check local database files for errors.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-Display",
+            "aliases": [],
+            "description": "Select categories of console messages.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 3,
+            "value_hint": "<options>"
+        },
+        {
+            "flag": "-host",
+            "aliases": [],
+            "description": "Specify the host input for an authorized assessment.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 5,
+            "value_hint": "<host>"
+        },
+        {
+            "flag": "-port",
+            "aliases": [],
+            "description": "Select the service port.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<port>"
+        },
+        {
+            "flag": "-ssl",
+            "aliases": [],
+            "description": "Use HTTPS for the connection.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Help",
+            "command": "nikto -Help",
+            "description": "Read available options."
+        }
+    ]
+}

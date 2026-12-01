@@ -1,0 +1,579 @@
+{
+    "schema_version": 1,
+    "name": "git",
+    "title": "Git",
+    "version": "Reference (not runtime-tested)",
+    "category": "DevOps",
+    "description": "Track source code changes. Selected single-level commands only. The guide recognizes one immediate subcommand; global options before it and nested commands are outside this version.",
+    "syntax": "git <command> [options]",
+    "documentation": "https://git-scm.com/docs",
+    "arguments": [],
+    "flags": [
+        {
+            "flag": "--help",
+            "aliases": [],
+            "description": "Show usage information",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "--version",
+            "aliases": [],
+            "description": "Print version",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        }
+    ],
+    "subcommands": [
+        {
+            "name": "status",
+            "description": "Show working tree status",
+            "syntax": "status [options]",
+            "flags": [
+                {
+                    "flag": "-s",
+                    "aliases": [
+                        "--short"
+                    ],
+                    "description": "Use compact output",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "-b",
+                    "aliases": [
+                        "--branch"
+                    ],
+                    "description": "Include branch details",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "--porcelain",
+                    "aliases": [],
+                    "description": "Use a stable machine-readable status format.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-u",
+                    "aliases": [
+                        "--untracked-files"
+                    ],
+                    "description": "Control untracked-file display; optional mode uses =.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": []
+        },
+        {
+            "name": "log",
+            "description": "Show commit history",
+            "syntax": "log [options]",
+            "flags": [
+                {
+                    "flag": "--oneline",
+                    "aliases": [],
+                    "description": "Use compact commit summaries",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "-n",
+                    "aliases": [
+                        "--max-count"
+                    ],
+                    "description": "Limit commit count",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 4,
+                    "value_hint": "<count>"
+                },
+                {
+                    "flag": "--graph",
+                    "aliases": [],
+                    "description": "Draw the commit ancestry.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--all",
+                    "aliases": [],
+                    "description": "Include all refs.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--decorate",
+                    "aliases": [],
+                    "description": "Annotate commits with ref names.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--author",
+                    "aliases": [],
+                    "description": "Filter commits by author expression.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<pattern>"
+                }
+            ],
+            "arguments": []
+        },
+        {
+            "name": "diff",
+            "description": "Inspect changes",
+            "syntax": "diff [options]",
+            "flags": [
+                {
+                    "flag": "--stat",
+                    "aliases": [],
+                    "description": "Summarize changed files",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "--cached",
+                    "aliases": [
+                        "--staged"
+                    ],
+                    "description": "Inspect staged changes",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "--name-only",
+                    "aliases": [],
+                    "description": "List changed paths.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--name-status",
+                    "aliases": [],
+                    "description": "Include change types with paths.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--check",
+                    "aliases": [],
+                    "description": "Check changes for whitespace errors.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "path",
+                    "description": "Optional paths or revisions",
+                    "position": 1,
+                    "required": false,
+                    "multiple": true,
+                    "value_hint": "<path>"
+                }
+            ]
+        },
+        {
+            "name": "add",
+            "description": "Stage changes",
+            "syntax": "add [options]",
+            "flags": [
+                {
+                    "flag": "-n",
+                    "aliases": [
+                        "--dry-run"
+                    ],
+                    "description": "Preview staging",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 4
+                },
+                {
+                    "flag": "-p",
+                    "aliases": [
+                        "--patch"
+                    ],
+                    "description": "Interactively choose hunks.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-A",
+                    "aliases": [
+                        "--all"
+                    ],
+                    "description": "Stage changes across the working tree.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-u",
+                    "aliases": [
+                        "--update"
+                    ],
+                    "description": "Stage changes to tracked files.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "path",
+                    "description": "Pathspec",
+                    "position": 1,
+                    "required": false,
+                    "multiple": true,
+                    "value_hint": "<path>"
+                }
+            ]
+        },
+        {
+            "name": "commit",
+            "description": "Record staged changes",
+            "syntax": "commit [options]",
+            "flags": [
+                {
+                    "flag": "-m",
+                    "aliases": [
+                        "--message"
+                    ],
+                    "description": "Set commit message",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 4,
+                    "value_hint": "<message>"
+                },
+                {
+                    "flag": "-a",
+                    "aliases": [
+                        "--all"
+                    ],
+                    "description": "Automatically stage modified tracked files.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--amend",
+                    "aliases": [],
+                    "description": "Replace the latest commit; changes history.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--no-edit",
+                    "aliases": [],
+                    "description": "Reuse the selected commit message.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": []
+        },
+        {
+            "name": "branch",
+            "description": "List or manage branches.",
+            "syntax": "branch [options] <branch>",
+            "flags": [
+                {
+                    "flag": "-a",
+                    "aliases": [
+                        "--all"
+                    ],
+                    "description": "List local and remote-tracking branches.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-v",
+                    "aliases": [
+                        "--verbose"
+                    ],
+                    "description": "Show branch tip information.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "branch",
+                    "description": "Optional branch name",
+                    "position": 1,
+                    "required": false,
+                    "multiple": false,
+                    "value_hint": "<branch>"
+                }
+            ]
+        },
+        {
+            "name": "switch",
+            "description": "Switch branches.",
+            "syntax": "switch [options] <branch>",
+            "flags": [
+                {
+                    "flag": "-c",
+                    "aliases": [
+                        "--create"
+                    ],
+                    "description": "Create and switch to a new branch.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<branch>"
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "branch",
+                    "description": "Branch name when not using --create",
+                    "position": 1,
+                    "required": false,
+                    "multiple": false,
+                    "value_hint": "<branch>"
+                }
+            ]
+        },
+        {
+            "name": "restore",
+            "description": "Restore working tree or index paths.",
+            "syntax": "restore [options] <path>",
+            "flags": [
+                {
+                    "flag": "--staged",
+                    "aliases": [],
+                    "description": "Restore index entries.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--source",
+                    "aliases": [],
+                    "description": "Choose the source tree.",
+                    "category": "Options",
+                    "takes_value": true,
+                    "default": null,
+                    "required": false,
+                    "priority": 3,
+                    "value_hint": "<tree>"
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "path",
+                    "description": "Pathspec",
+                    "position": 1,
+                    "required": true,
+                    "multiple": true,
+                    "value_hint": "<path>"
+                }
+            ]
+        },
+        {
+            "name": "fetch",
+            "description": "Download refs and objects.",
+            "syntax": "fetch [options] <remote>",
+            "flags": [
+                {
+                    "flag": "--all",
+                    "aliases": [],
+                    "description": "Fetch from all remotes.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--prune",
+                    "aliases": [],
+                    "description": "Remove stale remote-tracking refs.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "remote",
+                    "description": "Optional remote",
+                    "position": 1,
+                    "required": false,
+                    "multiple": false,
+                    "value_hint": "<remote>"
+                }
+            ]
+        },
+        {
+            "name": "pull",
+            "description": "Fetch and integrate changes.",
+            "syntax": "pull [options] <remote>",
+            "flags": [
+                {
+                    "flag": "--ff-only",
+                    "aliases": [],
+                    "description": "Only allow fast-forward integration.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "--rebase",
+                    "aliases": [],
+                    "description": "Rebase rather than merge.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "remote",
+                    "description": "Optional remote and ref",
+                    "position": 1,
+                    "required": false,
+                    "multiple": true,
+                    "value_hint": "<remote>"
+                }
+            ]
+        },
+        {
+            "name": "push",
+            "description": "Update remote refs.",
+            "syntax": "push [options] <remote>",
+            "flags": [
+                {
+                    "flag": "-u",
+                    "aliases": [
+                        "--set-upstream"
+                    ],
+                    "description": "Record the upstream tracking branch.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                },
+                {
+                    "flag": "-n",
+                    "aliases": [
+                        "--dry-run"
+                    ],
+                    "description": "Preview ref updates.",
+                    "category": "Options",
+                    "takes_value": false,
+                    "default": false,
+                    "required": false,
+                    "priority": 3
+                }
+            ],
+            "arguments": [
+                {
+                    "name": "remote",
+                    "description": "Optional remote and ref",
+                    "position": 1,
+                    "required": false,
+                    "multiple": true,
+                    "value_hint": "<remote>"
+                }
+            ]
+        }
+    ],
+    "examples": [
+        {
+            "title": "Status",
+            "command": "git status -s",
+            "description": "Inspect local working tree changes."
+        }
+    ]
+}

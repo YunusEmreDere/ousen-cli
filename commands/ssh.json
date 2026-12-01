@@ -1,0 +1,193 @@
+{
+    "schema_version": 1,
+    "name": "ssh",
+    "title": "OpenSSH client",
+    "version": "Reference (not runtime-tested)",
+    "category": "Networking",
+    "description": "Connect securely to an SSH server.",
+    "syntax": "ssh [options] <destination> [command]",
+    "documentation": "https://man.openbsd.org/ssh",
+    "arguments": [
+        {
+            "name": "destination",
+            "description": "SSH destination",
+            "position": 1,
+            "required": true,
+            "multiple": false,
+            "value_hint": "<destination>"
+        },
+        {
+            "name": "command",
+            "description": "Optional remote command",
+            "position": 2,
+            "required": false,
+            "multiple": true,
+            "value_hint": "<command>"
+        }
+    ],
+    "flags": [
+        {
+            "flag": "-V",
+            "aliases": [],
+            "description": "Print client version",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-v",
+            "aliases": [],
+            "description": "Show connection diagnostics",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-p",
+            "aliases": [],
+            "description": "Select destination port",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<port>"
+        },
+        {
+            "flag": "-i",
+            "aliases": [],
+            "description": "Select identity file",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "-F",
+            "aliases": [],
+            "description": "Select configuration file",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<file>"
+        },
+        {
+            "flag": "-G",
+            "aliases": [],
+            "description": "Print evaluated client configuration",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 4
+        },
+        {
+            "flag": "-l",
+            "aliases": [],
+            "description": "Specify the remote account name.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<user>"
+        },
+        {
+            "flag": "-o",
+            "aliases": [],
+            "description": "Set an SSH configuration option.",
+            "category": "Options",
+            "takes_value": true,
+            "default": null,
+            "required": false,
+            "priority": 4,
+            "value_hint": "<option>"
+        },
+        {
+            "flag": "-T",
+            "aliases": [],
+            "description": "Do not request a pseudo-terminal.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-t",
+            "aliases": [],
+            "description": "Request pseudo-terminal allocation.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-4",
+            "aliases": [],
+            "description": "Use IPv4 only.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-6",
+            "aliases": [],
+            "description": "Use IPv6 only.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-q",
+            "aliases": [],
+            "description": "Reduce diagnostic messages.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-C",
+            "aliases": [],
+            "description": "Request compression.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        },
+        {
+            "flag": "-N",
+            "aliases": [],
+            "description": "Do not start a remote command.",
+            "category": "Options",
+            "takes_value": false,
+            "default": false,
+            "required": false,
+            "priority": 3
+        }
+    ],
+    "subcommands": [],
+    "examples": [
+        {
+            "title": "Example",
+            "command": "ssh -G example.com",
+            "description": "Print effective configuration without connecting."
+        }
+    ]
+}
