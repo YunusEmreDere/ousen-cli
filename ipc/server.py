@@ -8,6 +8,8 @@ from typing import Callable
 from ipc.protocol import decode_message, MAX_MESSAGE_SIZE
 from ipc.session import get_socket_path
 
+from threading import Event
+
 
 class IPCServer:
 
@@ -28,6 +30,7 @@ class IPCServer:
 
         self.server: socket.socket | None = None
         self.running = False
+        self.stop_event = Event()
 
     def acquire_lock(self):
         """Prevent multiple servers from using the same session."""
@@ -104,7 +107,7 @@ class IPCServer:
 
             self.running = True
 
-            while self.running:
+            while self.running and not self.stop_event.is_set():
 
                 try:
                     connection, _ = self.server.accept()
@@ -149,9 +152,15 @@ class IPCServer:
             message = decode_message(bytes(buffer))
             self.on_message(message)
 
+    def request_stop(self):
+        """Request shutdown without interrupting server cleanup."""
+
+        self.stop_event.set()
+
     def stop(self):
         """Release server resources and the session lock."""
 
+        self.stop_event.set()
         self.running = False
 
         try:

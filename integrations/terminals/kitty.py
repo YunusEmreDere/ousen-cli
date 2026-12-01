@@ -3,6 +3,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import secrets
+
 DEFAULT_PANEL_WIDTH = 45
 
 
@@ -45,7 +47,7 @@ def launch_panel(
     command = [
         kitten,
         "@",
-        "--password=ousen-launch-test",
+        f"--password={secrets.token_urlsafe(32)}",
         "launch",
         "--location=vsplit",
         f"--bias={DEFAULT_PANEL_WIDTH}",

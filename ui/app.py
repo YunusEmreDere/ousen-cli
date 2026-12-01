@@ -241,10 +241,10 @@ class OuSenApp(App):
             return
 
     def on_unmount(self):
-        """Request IPC shutdown when the application closes."""
+        """Request IPC server shutdown when the application closes."""
 
         if self.live_mode:
-            self.ipc_server.running = False
+            self.ipc_server.request_stop()
 
 
     def on_resize(self, parsed: ParsedCommand) -> None:
